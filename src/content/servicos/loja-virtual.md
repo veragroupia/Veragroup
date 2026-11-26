@@ -40,6 +40,13 @@ entregas:
     texto: "Apareceu erro nos primeiros 60 dias? A gente corrige."
     icone: escudo
 paraQuem: ["Joalherias e acessórios", "Roupas e calçados", "Cosméticos", "Decoração e presentes", "Pet shops"]
+pratica:
+  - titulo: "Escolhe a peça"
+    texto: "Vê foto grande, preço e detalhes sem precisar perguntar."
+  - titulo: "Paga na sua loja"
+    texto: "Pix ou Mercado Pago, sem sair do seu site."
+  - titulo: "O pedido chega no painel"
+    texto: "Você vê o que vendeu, separa e combina a entrega."
 cases: ["erk-pratas"]
 faq:
   - pergunta: "Quais formas de pagamento a loja aceita?"

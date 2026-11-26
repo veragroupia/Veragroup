@@ -40,7 +40,15 @@ entregas:
     texto: "Abre no navegador, sem instalar nada. Com senha do dono para o que é sensível."
     icone: celular
 paraQuem: ["Confeitarias e fábricas de doces", "Joalherias e ateliês", "Lojas com estoque", "Distribuidoras", "Serviços com agenda"]
-cases: ["vo-neis-confeitaria", "erk-pratas"]
+praticaTitulo: "Como fica no dia a dia da loja."
+pratica:
+  - titulo: "Registra na hora"
+    texto: "Venda, pedido ou saída de estoque, no celular ou no computador."
+  - titulo: "O painel atualiza"
+    texto: "Estoque, caixa e pedidos mudam na hora, para a equipe toda."
+  - titulo: "Você decide olhando o painel"
+    texto: "Vendas do dia e do mês sem abrir caderno nem planilha."
+cases: ["vo-neis-confeitaria", "vera-finance", "erk-pratas"]
 faq:
   - pergunta: "Funciona no celular?"
     resposta: "Sim. O painel abre no navegador do celular, do tablet ou do computador."

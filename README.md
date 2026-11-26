@@ -49,7 +49,7 @@ npm run verificar:fotos  # checagens + screenshots em 390, 768 e 1440 px (pasta 
 
 ## Como trocar textos
 
-- **Textos de um serviço:** abra o `.md` do serviço em `src/content/servicos/`. O topo do arquivo (entre os `---`) tem título, SEO, dores, entregas e FAQ. O texto abaixo dele aparece na seção "Para quem é".
+- **Textos de um serviço:** abra o `.md` do serviço em `src/content/servicos/`. O topo do arquivo (entre os `---`) tem título, SEO, dores, entregas, os três passos de `pratica` (seção "Na prática") e FAQ. O texto abaixo dele aparece na seção "Para quem é".
 - **Textos da home:** cada seção é um arquivo em `src/components/home/`.
 - **Telefone, Instagram, e-mail:** só em `src/config/site.ts`. O site inteiro se atualiza.
 - **Regra da casa:** frases curtas, sem jargão, no máximo 3 linhas por parágrafo no celular. O `npm run verificar` avisa se algum passar disso.
@@ -66,9 +66,11 @@ npm run verificar:fotos  # checagens + screenshots em 390, 768 e 1440 px (pasta 
    - `ordem`: posição no carrossel;
    - `status`: `no-ar` ou `em-desenvolvimento`;
    - `tema`: `escuro` ou `claro` (cor do topo da página);
-   - `capa.desktop` e `capa.mobile`: caminhos das imagens, começando com `./`;
+   - `capa.desktop` e `capa.mobile`: caminhos das imagens, começando com `./`. Sem `capa.desktop`, o topo do case mostra dois celulares;
    - `problema`, `oQueFizemos`, `resultado`: o texto do case;
    - `galeria`: as telas, cada uma com `tipo` (`celular`, `desktop` ou `foto`) e `alt` (descrição da imagem);
+   - `galeriaTitulo` e `galeriaNota` (opcionais): título da galeria e um aviso curto, como "telas ilustrativas";
+   - `fluxoTitulo` (opcional): com ele, as três primeiras telas de celular viram um passo a passo;
    - `depoimento`: só se for real e autorizado.
 4. Rode `npm run build`. O case entra sozinho na home, no `/portfolio`, no sitemap, no `llms.txt`, na apresentação e ganha a imagem de prévia.
 
@@ -107,6 +109,7 @@ Variável opcional: `PUBLIC_FORM_WEBHOOK` (veja `.env.example`).
 
 ## Documentos
 
+- [`docs/CHECKLIST-FINAL.md`](docs/CHECKLIST-FINAL.md): o que falta para concluir o site, em três partes (eu faço, vocês informam e eu faço, vocês fazem).
 - [`docs/PENDENCIAS.md`](docs/PENDENCIAS.md): o que depende da Vera Group (fotos, textos, dados).
 - [`docs/CHECKLIST.md`](docs/CHECKLIST.md): verificação final.
 - [`docs/lighthouse/`](docs/lighthouse/): relatório Lighthouse mobile e desktop.

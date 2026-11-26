@@ -37,6 +37,13 @@ entregas:
     texto: "Quanto foi investido e quantas conversas chegaram, sem sigla e sem gráfico confuso."
     icone: grafico
 paraQuem: ["Clínicas e consultórios", "Lojas", "Prestadores de serviço", "Restaurantes e delivery", "Escolas e cursos"]
+pratica:
+  - titulo: "Vê o anúncio"
+    texto: "No Instagram ou no Facebook, só quem está perto de você."
+  - titulo: "Toca em Enviar mensagem"
+    texto: "O anúncio abre o WhatsApp da loja, sem formulário."
+  - titulo: "Você atende"
+    texto: "A conversa chega no seu WhatsApp Business, pronta para responder."
 cases: []
 faq:
   - pergunta: "Quanto preciso investir em anúncio?"

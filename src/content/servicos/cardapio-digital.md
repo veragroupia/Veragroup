@@ -40,6 +40,13 @@ entregas:
     texto: "Você muda preço, foto e produto sozinho. Aparece no cardápio na hora."
     icone: painel
 paraQuem: ["Confeitarias e padarias", "Restaurantes e lanchonetes", "Açaí e sorveterias", "Lojas com catálogo", "Distribuidoras"]
+pratica:
+  - titulo: "Abre o cardápio"
+    texto: "Pelo link do Instagram, do Google ou pelo QR code da mesa."
+  - titulo: "Monta o pedido"
+    texto: "Escolhe com foto e preço e vê o total na hora."
+  - titulo: "Pede no WhatsApp"
+    texto: "A mensagem chega pronta, com itens, quantidades e total."
 cases: ["vo-neis-confeitaria"]
 faq:
   - pergunta: "O cliente precisa baixar aplicativo?"

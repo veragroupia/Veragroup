@@ -37,6 +37,14 @@ entregas:
     texto: "Na proposta a gente combina se grava na loja ou se você manda o material."
     icone: camera
 paraQuem: ["Lojas de roupa e acessórios", "Confeitarias e restaurantes", "Salões e estética", "Clínicas", "Academias"]
+praticaTitulo: "Como fica a sua rotina."
+pratica:
+  - titulo: "A gente planeja o mês"
+    texto: "Um calendário com o que postar e quando, pensado no seu cliente."
+  - titulo: "Você aprova"
+    texto: "Vê tudo antes, pelo WhatsApp, e pede ajuste se quiser."
+  - titulo: "O perfil fica vivo"
+    texto: "Reels e fotos saem no dia certo, sem você parar a loja."
 cases: []
 faq:
   - pergunta: "Preciso aparecer nos vídeos?"

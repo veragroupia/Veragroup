@@ -51,6 +51,7 @@ oQueFizemos:
     texto: "Custo de cada receita, margem real e o lucro do mês com gráfico por dia."
   - titulo: "Fotos"
     texto: "106 fotos analisadas, 31 prontas para o cardápio e um guia simples para as próximas."
+fluxoTitulo: "Do cardápio ao WhatsApp em três telas."
 resultado:
   - "O pedido chega organizado no WhatsApp, sem ida e volta de mensagem."
   - "A equipe vê o que esgotou e o que produzir, nas duas lojas."

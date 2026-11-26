@@ -1,0 +1,840 @@
+---
+/**
+ * Ilustração do topo das páginas de serviço que ainda não têm case com tela.
+ * Tudo em HTML e CSS (sem imagem): mostra o que o serviço entrega, sem número inventado.
+ * Serviços sem ilustração aqui não renderizam nada (a página usa o celular do case).
+ */
+import Icon from '../ui/Icon.astro';
+import { servicosIlustrados as ilustrados } from '@/data/ilustracoes';
+
+interface Props {
+  servico: string;
+  cidade: string;
+}
+const { servico, cidade } = Astro.props;
+
+const descricao: Record<string, string> = {
+  'criacao-de-sites': 'Ilustração: o site de uma loja no computador e no celular, com o botão de WhatsApp em destaque.',
+  'google-meu-negocio': 'Ilustração: o perfil de uma loja no mapa, com fotos, estrelas e os botões de rota, ligar, site e WhatsApp.',
+  'trafego-pago': 'Ilustração: um anúncio no Instagram com o botão Enviar mensagem, que abre a conversa no WhatsApp da loja.',
+  'redes-sociais': 'Ilustração: o perfil da loja no Instagram e o calendário de posts do mês, com os posts aprovados.',
+  'placa-nfc-avaliacao': 'Ilustração: a plaquinha no balcão e o celular que, ao encostar nela, abre a tela de dar estrelas.',
+};
+const estrelas = [1, 2, 3, 4, 5];
+---
+
+{
+  ilustrados.includes(servico) && (
+    <figure class="ilu-figura">
+      <div class:list={['ilu', `ilu-${servico}`]} role="img" aria-label={descricao[servico]}>
+        {servico === 'criacao-de-sites' && (
+          <>
+            <div class="ilu-janela">
+              <div class="ilu-barra">
+                <i />
+                <i />
+                <i />
+                <span>sualoja.com.br</span>
+              </div>
+              <div class="ilu-pagina">
+                <div class="ilu-nav">
+                  <b>Sua loja</b>
+                  <span />
+                  <span />
+                  <span />
+                </div>
+                <div class="ilu-hero">
+                  <p class="ilu-titulo">A loja de {cidade} que resolve.</p>
+                  <span class="ilu-linha" />
+                  <span class="ilu-linha ilu-curta" />
+                  <span class="ilu-botao-wa">
+                    <Icon name="whatsapp" size={14} /> Chamar no WhatsApp
+                  </span>
+                </div>
+                <div class="ilu-fotos">
+                  <span />
+                  <span />
+                  <span />
+                </div>
+              </div>
+            </div>
+            <div class="ilu-mini-celular">
+              <span class="ilu-mini-topo" />
+              <p class="ilu-titulo">Sua loja</p>
+              <span class="ilu-linha" />
+              <span class="ilu-linha ilu-curta" />
+              <span class="ilu-mini-foto" />
+              <span class="ilu-botao-wa ilu-botao-cheio">
+                <Icon name="whatsapp" size={12} /> WhatsApp
+              </span>
+            </div>
+            <span class="ilu-selo ilu-selo-a">
+              <Icon name="lupa" size={16} /> Pronto para o Google
+            </span>
+            <span class="ilu-selo ilu-selo-b">
+              <Icon name="celular" size={16} /> Rápido no celular
+            </span>
+          </>
+        )}
+
+        {servico === 'google-meu-negocio' && (
+          <>
+            <div class="ilu-mapa">
+              <span class="ilu-rua ilu-rua-1" />
+              <span class="ilu-rua ilu-rua-2" />
+              <span class="ilu-rua ilu-rua-3" />
+              <span class="ilu-quadra" />
+              <span class="ilu-pino">
+                <Icon name="mapa" size={22} />
+              </span>
+            </div>
+            <div class="ilu-ficha">
+              <div class="ilu-ficha-fotos">
+                <span />
+                <span />
+                <span />
+              </div>
+              <p class="ilu-nome">Sua loja</p>
+              <p class="ilu-estrelas">
+                {estrelas.map(() => <Icon name="estrela" size={14} />)}
+                <span>Avaliações recentes</span>
+              </p>
+              <p class="ilu-aberto">Aberto agora · {cidade}</p>
+              <div class="ilu-acoes">
+                <span><Icon name="rota" size={16} />Rota</span>
+                <span><Icon name="celular" size={16} />Ligar</span>
+                <span><Icon name="site" size={16} />Site</span>
+                <span><Icon name="whatsapp" size={16} />WhatsApp</span>
+              </div>
+            </div>
+          </>
+        )}
+
+        {servico === 'trafego-pago' && (
+          <>
+            <div class="ilu-post">
+              <div class="ilu-post-topo">
+                <span class="ilu-avatar" />
+                <span>
+                  <b>sualoja</b>
+                  <small>Patrocinado</small>
+                </span>
+              </div>
+              <div class="ilu-post-foto">
+                <Icon name="loja2" size={40} />
+                <span>Novidade na loja</span>
+              </div>
+              <div class="ilu-post-cta">
+                <span>Enviar mensagem</span>
+                <Icon name="whatsapp" size={16} />
+              </div>
+            </div>
+            <div class="ilu-chat">
+              <p class="ilu-bolha ilu-bolha-cliente">Oi! Vi o anúncio. Ainda tem?</p>
+              <p class="ilu-bolha ilu-bolha-loja">Tem sim! Quer que eu separe?</p>
+            </div>
+            <span class="ilu-selo ilu-selo-a">
+              <Icon name="alvo" size={16} /> Só quem está perto de {cidade}
+            </span>
+          </>
+        )}
+
+        {servico === 'redes-sociais' && (
+          <>
+            <div class="ilu-perfil">
+              <div class="ilu-perfil-topo">
+                <span class="ilu-avatar" />
+                <span>
+                  <b>sualoja</b>
+                  <small>{cidade}, SP</small>
+                </span>
+              </div>
+              <div class="ilu-grade">
+                {['video', 'camera', 'video', 'camera', 'video', 'camera', 'camera', 'video', 'camera'].map((t) => (
+                  <span class:list={[t === 'video' && 'ilu-reel']}>
+                    <Icon name={t as 'video' | 'camera'} size={18} />
+                  </span>
+                ))}
+              </div>
+            </div>
+            <div class="ilu-agenda">
+              <p class="ilu-agenda-titulo">
+                <Icon name="calendario" size={16} /> Calendário do mês
+              </p>
+              <ul>
+                <li><b>Seg</b><span>Reels</span><em class="ok"><Icon name="check" size={14} />Aprovado</em></li>
+                <li><b>Qua</b><span>Foto do balcão</span><em class="ok"><Icon name="check" size={14} />Aprovado</em></li>
+                <li><b>Sex</b><span>Bastidores</span><em>Para aprovar</em></li>
+              </ul>
+            </div>
+          </>
+        )}
+
+        {servico === 'placa-nfc-avaliacao' && (
+          <>
+            <div class="ilu-placa">
+              <Icon name="nfc" size={34} />
+              <p class="ilu-placa-titulo">Aproxime o celular</p>
+              <p class="ilu-placa-sub">e avalie a gente</p>
+              <p class="ilu-placa-estrelas">{estrelas.map(() => <Icon name="estrela" size={14} />)}</p>
+            </div>
+            <span class="ilu-ondas" />
+            <div class="ilu-celular-nfc">
+              <span class="ilu-mini-topo" />
+              <p class="ilu-nome">Sua loja</p>
+              <p class="ilu-cel-pergunta">Como foi a sua visita?</p>
+              <p class="ilu-cel-estrelas">{estrelas.map(() => <Icon name="estrela" size={20} />)}</p>
+              <span class="ilu-linha" />
+              <span class="ilu-linha ilu-curta" />
+              <span class="ilu-publicar">Publicar</span>
+            </div>
+          </>
+        )}
+      </div>
+      <figcaption class="mt-4 text-center text-small text-muted">Ilustração do serviço</figcaption>
+    </figure>
+  )
+}
+
+<style>
+  .ilu-figura {
+    margin-inline: auto;
+    width: 100%;
+    max-width: 30rem;
+  }
+  .ilu {
+    --ilu-ink: var(--color-ink);
+    --ilu-card: var(--color-white);
+    position: relative;
+    /* flow-root: a margem dos filhos não vaza para fora da ilustração */
+    display: flow-root;
+    min-height: 22rem;
+    font-family: var(--font-sans);
+    color: var(--ilu-ink);
+  }
+  .ilu :global(svg) {
+    flex: none;
+  }
+  .ilu p {
+    margin: 0;
+  }
+  .ilu-linha {
+    display: block;
+    height: 7px;
+    border-radius: 999px;
+    background: #dcd8d0;
+  }
+  .ilu-curta {
+    width: 60%;
+  }
+  .ilu-titulo {
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+  }
+  .ilu-avatar {
+    width: 2rem;
+    height: 2rem;
+    border-radius: 999px;
+    background: linear-gradient(135deg, var(--color-accent), var(--color-accent-2));
+    box-shadow: 0 0 0 2px var(--color-white), 0 0 0 3.5px var(--color-accent);
+  }
+  .ilu-selo {
+    position: absolute;
+    z-index: 3;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.45rem 0.8rem;
+    border-radius: 999px;
+    background: var(--color-ink);
+    color: var(--color-paper);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    white-space: nowrap;
+    box-shadow: var(--shadow-2);
+  }
+  .ilu-selo :global(svg) {
+    color: var(--color-accent-2);
+  }
+  .ilu-mini-topo {
+    display: block;
+    width: 34%;
+    height: 6px;
+    margin: 0 auto 0.75rem;
+    border-radius: 999px;
+    background: #0b0d11;
+  }
+  .ilu-botao-wa {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    width: fit-content;
+    padding: 0.45rem 0.8rem;
+    border-radius: 999px;
+    background: var(--color-accent-2);
+    color: var(--color-ink);
+    font-size: 0.75rem;
+    font-weight: 700;
+  }
+
+  /* ---------- Sites ---------- */
+  .ilu-janela {
+    position: relative;
+    z-index: 1;
+    width: 88%;
+    overflow: hidden;
+    border-radius: 14px;
+    background: var(--ilu-card);
+    box-shadow: var(--shadow-2);
+  }
+  .ilu-barra {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 0.55rem 0.75rem;
+    background: var(--color-paper-2);
+  }
+  .ilu-barra i {
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    background: #c9c5bd;
+  }
+  .ilu-barra span {
+    flex: 1;
+    margin-left: 0.5rem;
+    padding: 0.15rem 0.6rem;
+    border-radius: 999px;
+    background: var(--color-white);
+    color: var(--color-stone);
+    font-size: 0.6875rem;
+  }
+  .ilu-pagina {
+    display: grid;
+    gap: 1rem;
+    padding: 1rem 1.1rem 1.25rem;
+  }
+  .ilu-nav {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+  .ilu-nav b {
+    margin-right: auto;
+    font-family: var(--font-display);
+    font-size: 0.875rem;
+  }
+  .ilu-nav span {
+    width: 2.2rem;
+    height: 6px;
+    border-radius: 999px;
+    background: #dcd8d0;
+  }
+  .ilu-hero {
+    display: grid;
+    gap: 0.55rem;
+    padding: 1rem;
+    border-radius: 10px;
+    background: var(--color-accent-tint);
+  }
+  .ilu-hero .ilu-titulo {
+    max-width: 15rem;
+    font-size: 1.125rem;
+  }
+  .ilu-hero .ilu-linha {
+    background: #c3d2fb;
+  }
+  .ilu-hero .ilu-botao-wa {
+    margin-top: 0.3rem;
+  }
+  .ilu-fotos {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.5rem;
+  }
+  .ilu-fotos span {
+    aspect-ratio: 4 / 3;
+    border-radius: 8px;
+    background: linear-gradient(140deg, #f3d9b5, #e0a96d);
+  }
+  .ilu-fotos span:nth-child(2) {
+    background: linear-gradient(140deg, #cfe3d8, #7fb79a);
+  }
+  .ilu-fotos span:nth-child(3) {
+    background: linear-gradient(140deg, #d9def7, #8ea4ec);
+  }
+  .ilu-mini-celular {
+    position: absolute;
+    z-index: 2;
+    right: 0;
+    bottom: 0;
+    display: grid;
+    gap: 0.45rem;
+    width: 34%;
+    padding: 0.6rem 0.65rem 0.85rem;
+    border: 6px solid #0b0d11;
+    border-radius: 24px;
+    background: var(--ilu-card);
+    box-shadow: var(--shadow-2);
+  }
+  .ilu-mini-celular .ilu-mini-topo {
+    margin-bottom: 0.25rem;
+  }
+  .ilu-mini-celular .ilu-titulo {
+    font-size: 0.875rem;
+  }
+  .ilu-mini-foto {
+    aspect-ratio: 4 / 3;
+    border-radius: 8px;
+    background: linear-gradient(140deg, #f3d9b5, #e0a96d);
+  }
+  .ilu-botao-cheio {
+    justify-content: center;
+    width: 100%;
+  }
+  .ilu-criacao-de-sites .ilu-selo-a {
+    top: -0.9rem;
+    right: 2%;
+  }
+  .ilu-criacao-de-sites .ilu-selo-b {
+    left: 4%;
+    bottom: 0.5rem;
+  }
+  .ilu-criacao-de-sites {
+    padding-bottom: 3rem;
+  }
+
+  /* ---------- Google e mapa ---------- */
+  .ilu-mapa {
+    position: absolute;
+    inset: 0 0 3rem;
+    overflow: hidden;
+    border-radius: 20px;
+    background-color: #e9efe6;
+    background-image:
+      linear-gradient(#fff 0 0),
+      linear-gradient(#fff 0 0);
+    background-size:
+      100% 14px,
+      14px 100%;
+    background-position:
+      0 38%,
+      62% 0;
+    background-repeat: no-repeat;
+  }
+  .ilu-rua {
+    position: absolute;
+    background: #fff;
+  }
+  .ilu-rua-1 {
+    left: -10%;
+    top: 70%;
+    width: 120%;
+    height: 9px;
+    transform: rotate(-8deg);
+  }
+  .ilu-rua-2 {
+    left: 22%;
+    top: -10%;
+    width: 9px;
+    height: 120%;
+    transform: rotate(12deg);
+  }
+  .ilu-rua-3 {
+    left: 80%;
+    top: -10%;
+    width: 7px;
+    height: 120%;
+  }
+  .ilu-quadra {
+    position: absolute;
+    left: 66%;
+    top: 46%;
+    width: 13%;
+    height: 18%;
+    border-radius: 6px;
+    background: #cfe2c8;
+  }
+  .ilu-pino {
+    position: absolute;
+    left: 58%;
+    top: 16%;
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 999px 999px 999px 4px;
+    background: #e5483b;
+    color: #fff;
+    transform: rotate(-45deg);
+    box-shadow: 0 10px 20px -6px rgb(229 72 59 / 0.6);
+  }
+  .ilu-pino :global(svg) {
+    transform: rotate(45deg);
+  }
+  .ilu-ficha {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    gap: 0.5rem;
+    width: 78%;
+    margin: 8.5rem 0 0 auto;
+    padding: 0.9rem 1rem 1rem;
+    border-radius: 16px;
+    background: var(--ilu-card);
+    box-shadow: var(--shadow-2);
+  }
+  .ilu-ficha-fotos {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 0.35rem;
+    height: 4.5rem;
+  }
+  .ilu-ficha-fotos span {
+    border-radius: 8px;
+    background: linear-gradient(140deg, #f3d9b5, #e0a96d);
+  }
+  .ilu-ficha-fotos span:nth-child(2) {
+    background: linear-gradient(140deg, #cfe3d8, #7fb79a);
+  }
+  .ilu-ficha-fotos span:nth-child(3) {
+    background: linear-gradient(140deg, #d9def7, #8ea4ec);
+  }
+  .ilu-nome {
+    font-family: var(--font-display);
+    font-size: 1.0625rem;
+    font-weight: 700;
+  }
+  .ilu-estrelas {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    color: #e8a317;
+  }
+  .ilu-estrelas :global(svg) {
+    fill: currentColor;
+  }
+  .ilu-estrelas span {
+    margin-left: 0.4rem;
+    color: var(--color-stone);
+    font-size: 0.75rem;
+  }
+  .ilu-aberto {
+    color: var(--color-accent-2-strong);
+    font-size: 0.8125rem;
+    font-weight: 600;
+  }
+  .ilu-acoes {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.35rem;
+    margin-top: 0.25rem;
+  }
+  .ilu-acoes span {
+    display: grid;
+    justify-items: center;
+    gap: 0.2rem;
+    padding: 0.45rem 0.2rem;
+    border-radius: 10px;
+    background: var(--color-accent-tint);
+    color: var(--color-accent-strong);
+    font-size: 0.6875rem;
+    font-weight: 600;
+  }
+  .ilu-acoes span:last-child {
+    background: var(--color-accent-2-tint);
+    color: var(--color-accent-2-strong);
+  }
+
+  /* ---------- Anúncio ---------- */
+  .ilu-trafego-pago {
+    padding-top: 0.5rem;
+  }
+  .ilu-post {
+    width: 66%;
+    overflow: hidden;
+    border-radius: 16px;
+    background: var(--ilu-card);
+    box-shadow: var(--shadow-2);
+  }
+  .ilu-post-topo,
+  .ilu-perfil-topo {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.7rem 0.85rem;
+  }
+  .ilu-post-topo b,
+  .ilu-perfil-topo b {
+    display: block;
+    font-size: 0.8125rem;
+  }
+  .ilu-post-topo small,
+  .ilu-perfil-topo small {
+    display: block;
+    color: var(--color-stone);
+    font-size: 0.6875rem;
+  }
+  .ilu-post-foto {
+    display: grid;
+    justify-items: start;
+    align-content: start;
+    gap: 0.5rem;
+    padding: 1rem;
+    aspect-ratio: 1 / 0.82;
+    background: linear-gradient(150deg, #2f6bff, #19c37d);
+    color: #fff;
+    font-family: var(--font-display);
+    font-weight: 700;
+  }
+  .ilu-post-cta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.7rem 0.85rem;
+    border-top: 1px solid var(--color-line);
+    color: var(--color-accent-strong);
+    font-size: 0.8125rem;
+    font-weight: 700;
+  }
+  .ilu-post-cta :global(svg) {
+    color: var(--color-accent-2-strong);
+  }
+  .ilu-chat {
+    position: absolute;
+    z-index: 2;
+    right: 0;
+    bottom: 1.5rem;
+    display: grid;
+    gap: 0.5rem;
+    width: 58%;
+    padding: 0.85rem;
+    border-radius: 18px;
+    background: #efeae2;
+    box-shadow: var(--shadow-2);
+  }
+  .ilu-bolha {
+    width: fit-content;
+    max-width: 92%;
+    padding: 0.5rem 0.7rem;
+    border-radius: 12px;
+    font-size: 0.8125rem;
+    line-height: 1.35;
+  }
+  .ilu-bolha-cliente {
+    border-top-left-radius: 4px;
+    background: var(--color-white);
+  }
+  .ilu-bolha-loja {
+    justify-self: end;
+    border-top-right-radius: 4px;
+    background: #d9fdd3;
+  }
+  .ilu-trafego-pago .ilu-selo-a {
+    top: 0;
+    right: 0;
+  }
+
+  /* ---------- Redes sociais ---------- */
+  .ilu-perfil {
+    width: 64%;
+    overflow: hidden;
+    border-radius: 16px;
+    background: var(--ilu-card);
+    box-shadow: var(--shadow-2);
+  }
+  .ilu-grade {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 3px;
+  }
+  .ilu-grade span {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 1;
+    background: linear-gradient(140deg, #f3d9b5, #e0a96d);
+    color: rgb(255 255 255 / 0.9);
+  }
+  .ilu-grade span:nth-child(3n + 2) {
+    background: linear-gradient(140deg, #d9def7, #8ea4ec);
+  }
+  .ilu-grade span:nth-child(3n) {
+    background: linear-gradient(140deg, #cfe3d8, #7fb79a);
+  }
+  .ilu-grade .ilu-reel {
+    filter: saturate(1.2);
+  }
+  .ilu-agenda {
+    position: absolute;
+    z-index: 2;
+    right: 0;
+    bottom: 1rem;
+    width: 62%;
+    padding: 0.9rem 1rem;
+    border-radius: 16px;
+    background: var(--color-ink);
+    color: var(--color-paper);
+    box-shadow: var(--shadow-2);
+  }
+  .ilu-agenda-titulo {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.8125rem;
+    font-weight: 700;
+  }
+  .ilu-agenda ul {
+    display: grid;
+    gap: 0.45rem;
+    margin-top: 0.7rem;
+  }
+  .ilu-agenda li {
+    display: grid;
+    grid-template-columns: 2.2rem 1fr auto;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.45rem 0.55rem;
+    border-radius: 10px;
+    background: var(--color-ink-2);
+    font-size: 0.75rem;
+  }
+  .ilu-agenda b {
+    color: var(--color-stone-on-ink);
+  }
+  .ilu-agenda em {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.2rem;
+    color: var(--color-warn);
+    font-style: normal;
+    font-weight: 600;
+  }
+  .ilu-agenda em.ok {
+    color: var(--color-accent-2);
+  }
+
+  /* ---------- Plaquinha NFC ---------- */
+  .ilu-placa-nfc-avaliacao {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+  }
+  .ilu-placa {
+    display: grid;
+    justify-items: center;
+    gap: 0.25rem;
+    width: 46%;
+    padding: 1.75rem 1rem;
+    border-radius: 22px;
+    background: var(--color-ink);
+    color: var(--color-paper);
+    text-align: center;
+    box-shadow: var(--shadow-2);
+    transform: rotate(-4deg);
+  }
+  .ilu-placa > :global(svg) {
+    color: var(--color-accent-on-ink);
+  }
+  .ilu-placa-titulo {
+    margin-top: 0.5rem !important;
+    font-family: var(--font-display);
+    font-size: 1.0625rem;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+  .ilu-placa-sub {
+    color: var(--color-stone-on-ink);
+    font-size: 0.8125rem;
+  }
+  .ilu-placa-estrelas,
+  .ilu-cel-estrelas {
+    display: flex;
+    gap: 2px;
+    margin-top: 0.5rem !important;
+    color: #e8a317;
+  }
+  .ilu-placa-estrelas :global(svg) {
+    fill: currentColor;
+  }
+  .ilu-ondas {
+    flex: none;
+    width: 2.5rem;
+    height: 4rem;
+    margin-inline: -0.25rem;
+    background:
+      radial-gradient(circle at 0 50%, transparent 0.9rem, var(--color-accent) 0.9rem 1.05rem, transparent 1.05rem 1.5rem, var(--color-accent) 1.5rem 1.65rem, transparent 1.65rem 2.1rem, var(--color-accent) 2.1rem 2.25rem, transparent 2.25rem);
+    opacity: 0.8;
+  }
+  .ilu-celular-nfc {
+    display: grid;
+    justify-items: center;
+    gap: 0.5rem;
+    width: 40%;
+    padding: 0.7rem 0.8rem 1.1rem;
+    border: 7px solid #0b0d11;
+    border-radius: 28px;
+    background: var(--ilu-card);
+    box-shadow: var(--shadow-2);
+    transform: rotate(5deg);
+  }
+  .ilu-celular-nfc .ilu-linha {
+    width: 100%;
+  }
+  .ilu-celular-nfc .ilu-curta {
+    width: 60%;
+    justify-self: start;
+  }
+  .ilu-cel-pergunta {
+    color: var(--color-stone);
+    font-size: 0.75rem;
+  }
+  .ilu-cel-estrelas {
+    margin-block: 0.25rem 0.4rem !important;
+    color: #c9c5bd;
+  }
+  .ilu-publicar {
+    justify-self: stretch;
+    margin-top: 0.4rem;
+    padding: 0.45rem;
+    border-radius: 999px;
+    background: var(--color-accent-strong);
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-align: center;
+  }
+
+  @media (width < 30rem) {
+    .ilu {
+      min-height: 19rem;
+    }
+    .ilu-post {
+      width: 72%;
+    }
+    .ilu-chat {
+      width: 62%;
+      bottom: 0.5rem;
+    }
+    .ilu-bolha {
+      font-size: 0.75rem;
+    }
+    .ilu-agenda {
+      width: 76%;
+      padding: 0.75rem;
+    }
+    .ilu-agenda li {
+      grid-template-columns: 1.9rem 1fr auto;
+      font-size: 0.6875rem;
+    }
+    .ilu-ficha {
+      width: 88%;
+      margin-top: 7rem;
+    }
+    .ilu-selo {
+      font-size: 0.75rem;
+    }
+  }
+</style>

@@ -41,7 +41,14 @@ entregas:
     icone: escudo
 paraQuem: ["Lojas", "Clínicas e consultórios", "Prestadores de serviço", "Restaurantes e confeitarias", "Escritórios"]
 prazo: "Publicado em até 10 dias."
-cases: []
+pratica:
+  - titulo: "Procura no Google"
+    texto: "Alguém em Itu pesquisa o que você vende e acha o seu site."
+  - titulo: "Confia no que vê"
+    texto: "Fotos, endereço e o que você faz, rápido no celular."
+  - titulo: "Chama no WhatsApp"
+    texto: "Um toque e a conversa começa com a mensagem já escrita."
+cases: ["vera-finance"]
 faq:
   - pergunta: "Quanto tempo leva para ficar pronto?"
     resposta: "Sites e landing pages ficam no ar em até 10 dias."

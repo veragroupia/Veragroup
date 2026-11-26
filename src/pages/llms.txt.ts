@@ -1,6 +1,7 @@
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
 import { site } from '@/config/site';
+import { faqHome } from '@/data/faq';
 
 /** Resumo da empresa para assistentes de IA (padrão llms.txt). */
 export const GET: APIRoute = async () => {
@@ -25,6 +26,14 @@ export const GET: APIRoute = async () => {
     '## Portfólio',
     '',
     ...cases.map((c) => `- [${c.data.nome}](${site.url}/portfolio/${c.data.slug}) (${c.data.segmento}, ${c.data.cidade}${c.data.status === 'em-desenvolvimento' ? ', em desenvolvimento' : ''}): ${c.data.resumo}`),
+    '',
+    '## Perguntas frequentes',
+    '',
+    ...faqHome.flatMap((f) => [`### ${f.pergunta}`, '', f.resposta.replace(/\n\n/g, ' '), '']),
+    '## Quem faz',
+    '',
+    `- Sócios: ${site.socios.map((s) => s.nome).join(', ')}.`,
+    '- Não há loja física: a equipe vai até o cliente nas cidades atendidas.',
     '',
     '## Páginas',
     '',

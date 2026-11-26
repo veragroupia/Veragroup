@@ -34,7 +34,7 @@ export const getStaticPaths = (async () => {
     }),
     ...cases.map((c) => ({
       slug: `portfolio/${c.data.slug}`,
-      dados: { eyebrow: `${c.data.segmento} · ${c.data.cidade}`, titulo: c.data.nome, sub: c.data.resumo, computador: c.data.capa.desktop, celular: undefined },
+      dados: { eyebrow: `${c.data.segmento} · ${c.data.cidade}`, titulo: c.data.nome, sub: c.data.resumo, computador: c.data.capa.desktop, celular: c.data.capa.desktop ? undefined : c.data.capa.mobile },
     })),
   ];
   return paginas.map((p) => ({ params: { slug: p.slug }, props: { dados: p.dados } }));

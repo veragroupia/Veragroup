@@ -56,7 +56,11 @@ const titulos = new Map();
 const descricoes = new Map();
 const anotar = (pagina, msg) => problemas.push(`${pagina}: ${msg}`);
 
-const navegador = await chromium.launch();
+// Se o navegador da versão do Playwright do projeto não estiver baixado, usa o Chromium
+// do sistema (CHROMIUM_PATH ou /opt/pw-browsers/chromium, comum em ambientes de CI).
+const chromiumDoSistema = process.env.CHROMIUM_PATH ?? '/opt/pw-browsers/chromium';
+const usarDoSistema = !fs.existsSync(chromium.executablePath()) && fs.existsSync(chromiumDoSistema);
+const navegador = await chromium.launch(usarDoSistema ? { executablePath: chromiumDoSistema } : {});
 
 async function rolarAteOFim(page) {
   await page.evaluate(async () => {

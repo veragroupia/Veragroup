@@ -1,5 +1,7 @@
 # Pendências (dependem da Vera Group)
 
+> A lista completa para concluir o site, dividida em três partes, está em [`CHECKLIST-FINAL.md`](./CHECKLIST-FINAL.md).
+
 Tudo o que está marcado como `TODO` no código, num lugar só. Nada disso impede o site de ir ao ar. Enquanto não chega, o site esconde o campo ou mostra um espaço neutro marcado como TODO.
 
 ## Dados da empresa (`src/config/site.ts`)
@@ -22,7 +24,7 @@ Tudo o que está marcado como `TODO` no código, num lugar só. Nada disso imped
 - [ ] **Números reais de resultado**, se os clientes autorizarem. Hoje o resultado é só qualitativo.
 - [ ] **Depoimentos reais**, se houver. O campo `depoimento` do case só aparece se for preenchido.
 - [ ] **Link público da Vó Neis:** confirmar se `cardapio-vo-neis.vercel.app` pode aparecer.
-- [ ] **Vera Finances:** confirmar o nome ("Vera Finances" ou "vera.finance") e enviar as telas de celular e computador.
+- [ ] **vera.finance:** mandar o endereço certo do site. Hoje `vera-finance.onrender.com` responde como API. O nome e as telas já estão no case.
 
 ## Conteúdo (`src/content/servicos/`)
 
@@ -35,7 +37,7 @@ Tudo o que está marcado como `TODO` no código, num lugar só. Nada disso imped
 
 ## Integrações
 
-- [ ] **Destino do formulário** (opcional): definir `PUBLIC_FORM_WEBHOOK` na Vercel (ex.: webhook do n8n). Sem ele, o formulário abre o WhatsApp com a mensagem pronta.
+- [ ] **Destino do formulário** (opcional): definir `PUBLIC_FORM_WEBHOOK` na Vercel (ex.: webhook do n8n). Sem ele, o formulário abre o WhatsApp com a mensagem pronta. Ao definir, liberar o endereço do webhook no `connect-src` da CSP em `vercel.json`.
 - [ ] **Vercel Web Analytics:** ligar no painel do projeto. O script só carrega depois do "Aceitar" no banner de cookies.
 - [ ] **Política de privacidade:** revisar com um advogado antes de publicar no domínio próprio.
 

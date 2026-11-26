@@ -31,6 +31,13 @@ entregas:
     texto: "O cliente só aproxima o celular. Não precisa baixar nem digitar nada."
     icone: nfc
 paraQuem: ["Restaurantes e cafés", "Clínicas e consultórios", "Salões e barbearias", "Lojas", "Oficinas", "Pousadas"]
+pratica:
+  - titulo: "O cliente gostou"
+    texto: "Na hora de pagar, a placa está ali, ao lado do caixa."
+  - titulo: "Aproxima o celular"
+    texto: "Sem aplicativo e sem digitar nada."
+  - titulo: "Já cai na avaliação"
+    texto: "Abre direto nas estrelas da sua loja no Google."
 cases: []
 faq:
   - pergunta: "Precisa de aplicativo?"

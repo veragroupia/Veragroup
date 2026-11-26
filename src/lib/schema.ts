@@ -26,6 +26,18 @@ export function organizacao(): JsonLd {
     description: site.descricao,
     sameAs: [site.instagram.url],
     founder: site.socios.map((s) => ({ '@type': 'Person', name: s.nome })),
+    areaServed: cidadesServidas,
+    knowsAbout: [
+      'Criação de sites',
+      'Loja virtual',
+      'Cardápio digital',
+      'Sistemas sob medida',
+      'Google Meu Negócio',
+      'SEO local',
+      'Tráfego pago no Instagram e no Facebook',
+      'Conteúdo para redes sociais',
+      'Plaquinha NFC de avaliação',
+    ],
     contactPoint: {
       '@type': 'ContactPoint',
       contactType: 'sales',

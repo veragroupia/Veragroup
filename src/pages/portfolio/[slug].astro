@@ -8,6 +8,7 @@ import Badge from '@/components/ui/Badge.astro';
 import Icon from '@/components/ui/Icon.astro';
 import Img from '@/components/ui/Img.astro';
 import Placeholder from '@/components/ui/Placeholder.astro';
+import DeviceMockup from '@/components/ui/DeviceMockup.astro';
 import Galeria from '@/components/case/Galeria.astro';
 import ErkGiro from '@/components/case/ErkGiro.astro';
 import FluxoCelulares from '@/components/case/FluxoCelulares.astro';
@@ -33,9 +34,11 @@ const trilha = [
 const escuro = c.tema === 'escuro';
 const imagemSchema = c.capa.desktop ? (await getImage({ src: c.capa.desktop, width: 1200, format: 'webp' })).src : undefined;
 
-// Fluxo em 3 telas quando o case tem pelo menos 3 telas de celular (ex.: Vó Neis).
+// Passo a passo em 3 telas quando o case pede (fluxoTitulo) e tem 3 telas de celular (ex.: Vó Neis).
 const celulares = c.galeria.filter((g) => g.tipo === 'celular' && g.imagem);
-const fluxo = c.slug !== 'erk-pratas' && celulares.length >= 3 ? celulares.slice(0, 3) : [];
+const fluxo = c.fluxoTitulo && celulares.length >= 3 ? celulares.slice(0, 3) : [];
+// Sem tela de computador, o topo mostra dois celulares (ex.: vera.finance).
+const segundoCelular = !c.capa.desktop ? celulares.find((g) => g.imagem !== c.capa.mobile) : undefined;
 const galeria = fluxo.length ? c.galeria.filter((g) => !fluxo.includes(g)) : c.galeria;
 let secao = 0;
 const num = () => String(++secao).padStart(2, '0');
@@ -74,6 +77,16 @@ const num = () => String(++secao).padStart(2, '0');
             <Button variant="whatsapp" size="lg" whatsapp={c.whatsapp}>Quero algo assim</Button>
           </div>
         </div>
+        {c.capa.mobile && segundoCelular ? (
+          <div class="case-dupla lg:col-span-6">
+            <DeviceMockup type="phone" class="case-dupla-a">
+              <Img src={c.capa.mobile} alt={c.capa.altMobile ?? ''} widths={[280, 420, 560]} sizes="(min-width: 1024px) 260px, 46vw" priority class="h-full w-full object-cover object-top" pictureClass="block h-full" />
+            </DeviceMockup>
+            <DeviceMockup type="phone" class="case-dupla-b">
+              <Img src={segundoCelular.imagem!} alt={segundoCelular.alt} widths={[280, 420, 560]} sizes="(min-width: 1024px) 260px, 46vw" eager class="h-full w-full object-cover object-top" pictureClass="block h-full" />
+            </DeviceMockup>
+          </div>
+        ) : (
         <div class="case-aparelhos lg:col-span-6">
           <div class="case-notebook">
             <div class="case-notebook-tela">
@@ -92,6 +105,7 @@ const num = () => String(++secao).padStart(2, '0');
             )}
           </div>
         </div>
+        )}
       </div>
     </div>
   </section>
@@ -146,7 +160,7 @@ const num = () => String(++secao).padStart(2, '0');
       {c.slug === 'erk-pratas' && <div class="mt-12"><ErkGiro /></div>}
       {fluxo.length > 0 && (
         <div class="mt-16">
-          <FluxoCelulares titulo="Do cardápio ao WhatsApp em três telas." passos={fluxo.map((f) => ({ imagem: f.imagem!, alt: f.alt, legenda: f.legenda }))} />
+          <FluxoCelulares titulo={c.fluxoTitulo!} passos={fluxo.map((f) => ({ imagem: f.imagem!, alt: f.alt, legenda: f.legenda }))} />
         </div>
       )}
     </div>
@@ -193,7 +207,8 @@ const num = () => String(++secao).padStart(2, '0');
         <div class="wrap">
           <header class="max-w-[40rem]" data-reveal>
             <p class="eyebrow">{num()} · Galeria</p>
-            <h2 id="galeria-titulo" class="mt-3 text-display-xl">{c.status === 'no-ar' ? 'As telas de verdade.' : 'Telas em breve.'}</h2>
+            <h2 id="galeria-titulo" class="mt-3 text-display-xl">{c.galeriaTitulo ?? (c.status === 'no-ar' ? 'As telas de verdade.' : 'Telas em breve.')}</h2>
+            {c.galeriaNota && <p class="mt-3 text-muted">{c.galeriaNota}</p>}
           </header>
           <div class="mt-10">
             <Galeria itens={galeria} nome={c.nome} />
@@ -261,6 +276,18 @@ const num = () => String(++secao).padStart(2, '0');
     border-radius: 22px;
     background: var(--color-ink-2);
     box-shadow: 0 24px 40px -12px rgb(14 17 22 / 0.5);
+  }
+  /* Dois celulares lado a lado, o segundo um pouco abaixo */
+  .case-dupla {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(1rem, 4vw, 2.5rem);
+    max-width: 34rem;
+    margin-inline: auto;
+    padding-bottom: 8%;
+  }
+  .case-dupla :global(.case-dupla-b) {
+    transform: translateY(12%);
   }
   .ficha-case {
     display: grid;

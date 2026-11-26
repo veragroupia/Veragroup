@@ -32,6 +32,9 @@ const servicos = defineCollection({
     paraQuem: z.array(z.string()).min(3),
     prazo: z.string().optional(),
     nota: z.string().optional(),
+    /** Três passos concretos: como o serviço aparece para o cliente final. */
+    pratica: z.array(z.object({ titulo: z.string(), texto: z.string().max(90) })).length(3),
+    praticaTitulo: z.string().default('Como fica para o seu cliente.'),
     cases: z.array(z.string()).default([]),
     faq: z.array(pergunta).min(2),
   }),
@@ -78,6 +81,11 @@ const portfolio = defineCollection({
       /** Resultado qualitativo. Número só entra se for real e autorizado. */
       resultado: z.array(z.string()).min(1),
       resultadoTitulo: z.string().default('Resultado'),
+      /** Com este título, as 3 primeiras telas de celular viram o passo a passo do case. */
+      fluxoTitulo: z.string().optional(),
+      galeriaTitulo: z.string().optional(),
+      /** Aviso curto embaixo do título da galeria (ex.: telas ilustrativas). */
+      galeriaNota: z.string().optional(),
       galeria: z
         .array(
           z.object({

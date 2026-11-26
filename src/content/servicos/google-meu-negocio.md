@@ -38,6 +38,13 @@ entregas:
     texto: "Modelos de resposta para você nunca deixar um cliente sem retorno."
     icone: conversa
 paraQuem: ["Clínicas e consultórios", "Restaurantes", "Oficinas", "Salões e barbearias", "Lojas de bairro", "Pet shops"]
+pratica:
+  - titulo: "Procura perto de mim"
+    texto: "O cliente pesquisa no Google ou no Maps o que você vende."
+  - titulo: "Acha o seu perfil completo"
+    texto: "Fotos, horário certo, avaliações e o caminho até a loja."
+  - titulo: "Liga, chama ou vai"
+    texto: "Rota, telefone, site e WhatsApp a um toque."
 cases: []
 faq:
   - pergunta: "Vocês garantem primeiro lugar no Google?"

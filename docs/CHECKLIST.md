@@ -2,6 +2,14 @@
 
 Conferido em 30/09/2026 sobre o build de produção. Para repetir: `npm run build && npm run preview` e, em outro terminal, `npm run verificar`.
 
+## Rodada de 26/11/2026
+
+- [x] `npm run verificar`: 21 páginas × 8 larguras, nenhum problema (inclui axe-core).
+- [x] `astro check`: 0 erros.
+- [x] Lighthouse mobile depois das mudanças: Google Meu Negócio 100/100/100/100 (LCP 1,7 s), vera.finance e Sistemas sob medida 99/100/100/100 (LCP 2,0 s). CLS 0.
+- [x] CSP testada nas 16 páginas principais, com cookies aceitos, o 3D da ERK aberto e o modo apresentação: nenhum bloqueio.
+- [x] `npm audit --omit=dev`: 0 vulnerabilidades.
+
 ## Pedidos do briefing
 
 - [x] **Links de WhatsApp testados.** 157 links `wa.me` em 21 páginas, todos com o número 55 11 94072-3507 e mensagem preenchida. São 28 mensagens diferentes, conforme a página e o serviço.

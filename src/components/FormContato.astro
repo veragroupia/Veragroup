@@ -3,6 +3,7 @@
  * Formulário de contato.
  * Envio: monta a mensagem e abre o WhatsApp da Vera Group.
  * Se PUBLIC_FORM_WEBHOOK estiver definido (ex.: webhook do n8n), também manda os dados para lá.
+ * Atenção: libere o endereço do webhook no connect-src da CSP (vercel.json), senão o navegador bloqueia.
  * Anti-spam: campo "site" escondido (honeypot). Robô que preenche é ignorado em silêncio.
  */
 import { getCollection } from 'astro:content';
