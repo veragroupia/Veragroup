@@ -3,96 +3,262 @@ import { getCollection } from 'astro:content';
 import { site } from '@/config/site';
 import { linkWhatsApp } from '@/lib/whatsapp';
 import Button from '../ui/Button.astro';
-import Icon from '../ui/Icon.astro';
+import Icon, { type IconName } from '../ui/Icon.astro';
 
 interface Props {
   whatsapp?: string;
 }
 const { whatsapp = site.whatsapp.mensagem } = Astro.props;
 const servicos = (await getCollection('servicos')).sort((a, b) => a.data.ordem - b.data.ordem);
+const grupos = [
+  { id: 'vender', titulo: 'Para vender mais' },
+  { id: 'encontrado', titulo: 'Para ser encontrado' },
+].map((g) => ({ ...g, itens: servicos.filter((s) => s.data.grupo === g.id) }));
+const cases = (await getCollection('portfolio')).sort((a, b) => a.data.ordem - b.data.ordem);
 const ano = new Date().getFullYear();
 ---
 
-<footer class="tema-escuro border-t border-ink-3" data-sem-flutuante>
-  <div class="wrap-wide grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-12 lg:gap-8">
-    <div class="lg:col-span-4">
-      <p class="font-display text-[1.75rem] font-bold tracking-[-0.03em]">Vera Group</p>
-      <p class="mt-3 max-w-[22rem] text-muted">
-        Sites, lojas, Google e WhatsApp para o comércio de {site.cidades.slice(0, -1).join(', ')} e {site.cidades.at(-1)}.
-      </p>
-      <div class="mt-6 flex flex-wrap gap-3">
-        <Button variant="whatsapp" whatsapp={whatsapp}>Falar no WhatsApp</Button>
+<footer class="rodape tema-escuro" data-sem-flutuante>
+  <div class="wrap-wide">
+    <!-- Marca e contato -->
+    <div class="rodape-topo">
+      <div class="rodape-marca">
+        <p class="font-display text-[1.75rem] font-bold tracking-[-0.03em]">Vera Group</p>
+        <p class="mt-3 max-w-[24rem] text-muted">
+          Sites, lojas, Google e WhatsApp para o comércio do interior de São Paulo. Feito por gente daqui, que vai até a sua loja.
+        </p>
+        <div class="mt-6 flex flex-wrap items-center gap-3">
+          <Button variant="whatsapp" whatsapp={whatsapp}>Falar no WhatsApp</Button>
+          <a href={site.instagram.url} class="rodape-social" target="_blank" rel="noopener" aria-label={`Instagram da Vera Group: @${site.instagram.usuario}`}>
+            <Icon name="instagram" size={20} />
+          </a>
+        </div>
+        <ul class="rodape-contato mt-6">
+          <li>
+            <a href={linkWhatsApp(whatsapp)} class="rodape-link" target="_blank" rel="noopener" data-wa={whatsapp}>
+              <Icon name="whatsapp" size={18} class="text-accent-2" />
+              {site.whatsapp.exibicao}
+            </a>
+          </li>
+          <li>
+            <a href={site.instagram.url} class="rodape-link" target="_blank" rel="noopener">
+              <Icon name="instagram" size={18} class="text-accent-on-ink" />
+              @{site.instagram.usuario}
+            </a>
+          </li>
+          {
+            site.email && (
+              <li>
+                <a href={`mailto:${site.email}`} class="rodape-link">
+                  <Icon name="email" size={18} class="text-accent-on-ink" />
+                  {site.email}
+                </a>
+              </li>
+            )
+          }
+        </ul>
+      </div>
+
+      <!-- Onde atendemos -->
+      <div class="rodape-cidades">
+        <p class="eyebrow">Onde atendemos</p>
+        <ul class="mt-4 flex flex-wrap gap-2">
+          {
+            site.cidades.map((c) => (
+              <li class="rodape-cidade">
+                <Icon name="mapa" size={16} />
+                {c}
+              </li>
+            ))
+          }
+        </ul>
+        <p class="mt-4 text-small text-muted">Diagnóstico na sua loja, sem custo.</p>
+        <a href="/diagnostico" class="rodape-diagnostico">
+          <span class="grid size-10 flex-none place-items-center rounded-md bg-ink-3 text-accent-on-ink">
+            <Icon name="calculadora" size={20} />
+          </span>
+          <span>
+            <span class="block font-semibold text-paper">Quanto você está deixando na mesa?</span>
+            <span class="block text-small text-muted">Faça a conta em 1 minuto</span>
+          </span>
+          <Icon name="seta" size={18} class="ml-auto flex-none text-muted" />
+        </a>
       </div>
     </div>
 
-    <nav aria-labelledby="rodape-servicos" class="lg:col-span-3">
-      <h2 id="rodape-servicos" class="eyebrow">Serviços</h2>
-      <ul class="mt-4 grid gap-1">
-        {
-          servicos.map((s) => (
-            <li>
-              <a href={`/servicos/${s.id}`} class="rodape-link">
-                {s.data.tituloCurto}
-              </a>
-            </li>
-          ))
-        }
-      </ul>
-    </nav>
-
-    <nav aria-labelledby="rodape-empresa" class="lg:col-span-2">
-      <h2 id="rodape-empresa" class="eyebrow">Vera Group</h2>
-      <ul class="mt-4 grid gap-1">
-        <li><a href="/portfolio" class="rodape-link">Portfólio</a></li>
-        <li><a href="/sobre" class="rodape-link">Quem somos</a></li>
-        <li><a href="/diagnostico" class="rodape-link">Diagnóstico gratuito</a></li>
-        <li><a href="/contato" class="rodape-link">Contato</a></li>
-      </ul>
-    </nav>
-
-    <div class="lg:col-span-3">
-      <h2 class="eyebrow">Fale com a gente</h2>
-      <ul class="mt-4 grid gap-1">
-        <li>
-          <a href={linkWhatsApp(whatsapp)} class="rodape-link" target="_blank" rel="noopener" data-wa={whatsapp}>
-            <Icon name="whatsapp" size={18} /> {site.whatsapp.exibicao}
-          </a>
-        </li>
-        <li>
-          <a href={site.instagram.url} class="rodape-link" target="_blank" rel="noopener">
-            <Icon name="instagram" size={18} /> @{site.instagram.usuario}
-          </a>
-        </li>
-        {
-          site.email && (
-            <li>
-              <a href={`mailto:${site.email}`} class="rodape-link">
-                <Icon name="email" size={18} /> {site.email}
-              </a>
-            </li>
-          )
-        }
-      </ul>
-      <h2 class="eyebrow mt-8">Onde atendemos</h2>
-      <p class="mt-3 text-muted">{site.cidades.join(' · ')}</p>
-      <p class="mt-1 text-small text-muted">A gente vai até a sua loja.</p>
+    <!-- Mapa do site -->
+    <div class="rodape-mapa">
+      {
+        grupos.map((g) => (
+          <nav aria-labelledby={`rodape-${g.id}`}>
+            <h2 id={`rodape-${g.id}`} class="eyebrow">{g.titulo}</h2>
+            <ul class="mt-3">
+              {g.itens.map((s) => (
+                <li>
+                  <a href={`/servicos/${s.id}`} class="rodape-link">
+                    <Icon name={s.data.icone as IconName} size={16} class="text-muted" />
+                    {s.data.tituloCurto}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        ))
+      }
+      <nav aria-labelledby="rodape-trabalhos">
+        <h2 id="rodape-trabalhos" class="eyebrow">Trabalhos</h2>
+        <ul class="mt-3">
+          {
+            cases.map((c) => (
+              <li>
+                <a href={`/portfolio/${c.data.slug}`} class="rodape-link">
+                  {c.data.nome}
+                </a>
+              </li>
+            ))
+          }
+          <li><a href="/portfolio" class="rodape-link rodape-link-forte">Ver o portfólio <Icon name="seta" size={16} /></a></li>
+        </ul>
+      </nav>
+      <nav aria-labelledby="rodape-empresa">
+        <h2 id="rodape-empresa" class="eyebrow">Vera Group</h2>
+        <ul class="mt-3">
+          <li><a href="/sobre" class="rodape-link">Quem somos</a></li>
+          <li><a href="/#como-trabalhamos" class="rodape-link">Como trabalhamos</a></li>
+          <li><a href="/diagnostico" class="rodape-link">Diagnóstico gratuito</a></li>
+          <li><a href="/contato" class="rodape-link">Contato</a></li>
+        </ul>
+      </nav>
     </div>
+
+    <!-- Assinatura grande -->
+    <p class="rodape-assinatura" aria-hidden="true">Vera Group</p>
   </div>
 
-  <div class="border-t border-ink-3">
-    <div class="wrap-wide flex flex-col gap-3 py-6 text-small text-muted md:flex-row md:items-center md:justify-between">
+  <!-- Linha final -->
+  <div class="rodape-base">
+    <div class="wrap-wide flex flex-col gap-2 py-5 text-small text-muted md:flex-row md:items-center md:justify-between">
       <p>
-        © {ano} {site.nome}{site.cnpj && ` · CNPJ ${site.cnpj}`}
+        © {ano} {site.nome}{site.cnpj && ` · CNPJ ${site.cnpj}`} · {site.cidades.join(', ')} · SP
       </p>
-      <ul class="flex flex-wrap gap-x-6 gap-y-1">
+      <ul class="flex flex-wrap items-center gap-x-6">
         <li><a href="/politica-de-privacidade" class="rodape-link">Política de privacidade</a></li>
         <li><button type="button" class="rodape-link cursor-pointer" data-cookies-abrir>Preferências de cookies</button></li>
+        <li>
+          <a href="#conteudo" class="rodape-link" data-rodape-topo>
+            Voltar ao topo <Icon name="baixo" size={16} class="rotate-180" />
+          </a>
+        </li>
       </ul>
     </div>
   </div>
 </footer>
 
+<script>
+  // "Voltar ao topo": rola até o início e devolve o foco ao conteúdo.
+  document.querySelector('[data-rodape-topo]')?.addEventListener('click', (e) => {
+    const alvo = document.getElementById('conteudo');
+    if (!alvo) return;
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    alvo.focus({ preventScroll: true });
+  });
+</script>
+
 <style>
+  .rodape {
+    position: relative;
+    overflow: hidden;
+    border-top: 1px solid var(--color-ink-3);
+  }
+
+  .rodape-topo {
+    display: grid;
+    gap: 2.5rem;
+    padding-block: 4rem 3rem;
+    border-bottom: 1px solid var(--color-ink-3);
+  }
+  @media (width >= 64rem) {
+    .rodape-topo {
+      grid-template-columns: 1.15fr 1fr;
+      gap: 4rem;
+      align-items: start;
+    }
+  }
+
+  .rodape-social {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 1.5px solid var(--color-ink-3);
+    border-radius: 999px;
+    color: var(--color-paper);
+    transition:
+      border-color var(--duration-fast),
+      color var(--duration-fast);
+  }
+  .rodape-social:hover {
+    border-color: var(--color-accent-on-ink);
+    color: var(--color-accent-on-ink);
+  }
+
+  .rodape-contato {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1.5rem;
+  }
+
+  .rodape-cidade {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-height: 2.5rem;
+    padding: 0.4rem 0.9rem;
+    border: 1px solid var(--color-ink-3);
+    border-radius: 999px;
+    background: var(--color-ink-2);
+    font-size: var(--text-small);
+    font-weight: 500;
+  }
+  .rodape-cidade :global(svg) {
+    color: var(--color-accent-2);
+  }
+
+  .rodape-diagnostico {
+    display: flex;
+    align-items: center;
+    gap: 0.875rem;
+    margin-top: 1rem;
+    padding: 1rem 1.125rem;
+    border: 1px solid var(--color-ink-3);
+    border-radius: var(--radius-md);
+    background: var(--color-ink-2);
+    text-decoration: none;
+    transition: border-color var(--duration-fast);
+  }
+  .rodape-diagnostico:hover {
+    border-color: var(--color-accent-on-ink);
+  }
+  @media (width >= 64rem) {
+    .rodape-diagnostico {
+      max-width: 28rem;
+    }
+  }
+
+  .rodape-mapa {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2rem 1.5rem;
+    padding-block: 3rem;
+  }
+  @media (width >= 64rem) {
+    .rodape-mapa {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 2rem;
+    }
+  }
+
   .rodape-link {
     display: inline-flex;
     align-items: center;
@@ -106,5 +272,31 @@ const ano = new Date().getFullYear();
     color: var(--color-accent-on-ink);
     text-decoration: underline;
     text-underline-offset: 0.2em;
+  }
+  .rodape-link-forte {
+    color: var(--color-accent-on-ink);
+    font-weight: 600;
+  }
+
+  /* Assinatura grande, decorativa, cortada embaixo */
+  .rodape-assinatura {
+    margin: 0 0 -0.18em;
+    font-family: var(--font-display);
+    font-size: clamp(4rem, 15.5vw, 15rem);
+    font-weight: 800;
+    line-height: 0.9;
+    letter-spacing: -0.05em;
+    white-space: nowrap;
+    color: transparent;
+    background: linear-gradient(180deg, var(--color-ink-3), transparent 92%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    user-select: none;
+  }
+
+  .rodape-base {
+    position: relative;
+    border-top: 1px solid var(--color-ink-3);
+    background: var(--color-ink);
   }
 </style>
