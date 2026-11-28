@@ -21,8 +21,9 @@ Atualizado em 26/11/2026. O site está pronto no PR e no link de prévia da Verc
   - mais exemplos reais: Sistemas sob medida mostra Vó Neis, vera.finance e ERK; Sites mostra a vera.finance.
 - [x] **Case vera.finance atualizado.**
   - Nome, cidade e funções reais, tirados do próprio produto.
-  - Status "No ar", com link e as telas oficiais do app.
-  - As telas da landing do produto são ilustrativas, com valores de exemplo. O case diz isso.
+  - Status "No ar", com link para `vera-finance-ckfn.onrender.com` (corrigido em 28/11: antes apontava para a API).
+  - Topo e galeria com capturas reais do site no ar, no computador e no celular.
+  - As telas do app são ilustrativas, com valores de exemplo, como no próprio site. O case diz isso.
   - O endereço antigo `/portfolio/vera-finances` virou `/portfolio/vera-finance`.
 - [x] **Cabeçalhos de segurança** (`vercel.json`):
   - CSP: só carrega script, fonte e imagem do próprio site;
@@ -76,7 +77,6 @@ Atualizado em 26/11/2026. O site está pronto no PR e no link de prévia da Verc
 | **Escopo dos 8 serviços** (entregas, dores, FAQ e os passos "Na prática") | Páginas de serviço. Hoje o texto é uma proposta minha, marcada com TODO |
 | **Autorização por escrito** da ERK Pratas e da Vó Neis | Libera os cases. Se houver, números reais e depoimentos |
 | **Se o link `cardapio-vo-neis.vercel.app` pode aparecer** | Botão "Ver o cardápio no ar" |
-| **Endereço certo do site da vera.finance** | Botão "Ver o app no ar". Hoje `vera-finance.onrender.com` responde como API (`{"erro":"Rota não encontrada."}`) |
 | **Foto e medidas da plaquinha NFC** | Página da plaquinha (hoje é ilustração) |
 | **Premissas da calculadora** (5 em 100 clientes, 2 em 100 pedidos, 26 dias) | Diagnóstico gratuito |
 | **Webhook do formulário** (ex.: n8n) | Variável `PUBLIC_FORM_WEBHOOK` na Vercel. Eu libero esse endereço na CSP: sem isso, o envio é bloqueado |
@@ -121,8 +121,12 @@ Atualizado em 26/11/2026. O site está pronto no PR e no link de prévia da Verc
 
 ### vera.finance (produto próprio)
 
-- [ ] **Corrigir o Render:** hoje `vera-finance.onrender.com` abre a API, não o site. O README do produto pede um site estático com a pasta `Frontend/dist` e a regra `/*` → `/app.html`.
-- [ ] **Plano do Render:** no plano grátis, o serviço "dorme" e leva cerca de 30 a 60 s para acordar. Quem clicar no case pode achar que está fora do ar.
+- [x] **Endereço do site:** `vera-finance-ckfn.onrender.com` (o `vera-finance.onrender.com` é a API).
+- [ ] **Endereço público no próprio site da vera.finance:** hoje o `og:url`, as imagens de compartilhamento e o `sitemap.xml` apontam para `vera-finance.onrender.com`, que é a API e responde com erro. O Google pode deixar de indexar as páginas. A correção:
+  - definir `VITE_SITE_URL=https://vera-finance-ckfn.onrender.com` no site estático do Render;
+  - trocar o endereço em `public/sitemap.xml`, `public/robots.txt` e `public/llms.txt`;
+  - publicar de novo. O README do produto explica o passo a passo. Se quiserem, eu faço essa parte no repositório do produto.
+- [ ] **Plano do Render da API:** no plano grátis, a API "dorme" sem uso e leva cerca de um minuto para acordar. O site abre na hora, mas o primeiro acesso ao app pode demorar.
 - [ ] **Nome:** existe uma empresa de cripto chamada "Vera Finance" em `vera-finance.com`. Vale considerar ao escolher o domínio do produto.
 
 ---

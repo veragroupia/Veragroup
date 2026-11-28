@@ -1,8 +1,8 @@
 ---
-# Fonte do texto: o llms.txt e o README do próprio produto (github.com/Davimpaulino/vera.finance).
-# As telas são as imagens ilustrativas da landing do produto, com valores de exemplo ("Mercado A/B/C").
-# TODO: o endereço do link hoje responde como API ({"erro":"Rota não encontrada."}).
-#       Corrigir o serviço no Render ou mandar o endereço certo do site antes de publicar.
+# Fonte do texto: o site no ar, o llms.txt e o README do próprio produto (github.com/Davimpaulino/vera.finance).
+# site.webp e site-celular.webp: capturas do site no ar em 28/11/2026.
+# painel.webp e comparar.webp: telas ilustrativas do app, com valores de exemplo ("Mercado A/B/C"),
+# as mesmas que o próprio site usa.
 slug: vera-finance
 nome: "vera.finance"
 ordem: 3
@@ -16,13 +16,15 @@ sub: "Produto da própria Vera Group, já no ar. Feito do mesmo jeito que os sis
 seo:
   title: "vera.finance: controle de gastos e preços"
   description: "Case vera.finance, produto próprio da Vera Group: gastos por categoria, leitura de nota fiscal e comparação de preços de mercado pelo CEP."
-link: "https://vera-finance.onrender.com"
-linkRotulo: "Ver o app no ar"
+link: "https://vera-finance-ckfn.onrender.com"
+linkRotulo: "Ver o site no ar"
 servicos: ["Sistema sob medida", "Sites e landing pages"]
 whatsapp: "Olá! Vi a vera.finance no site e quero conversar sobre um sistema para o meu negócio."
 capa:
-  mobile: ./painel.webp
-  altMobile: "Painel da vera.finance no celular, com o saldo livre do mês e as categorias Comida e Rolê. Valores de exemplo."
+  desktop: ./site.webp
+  mobile: ./site-celular.webp
+  altDesktop: "Página inicial da vera.finance no computador: o título O melhor jeito de saber quanto ainda dá para gastar, ao lado de dois celulares com o painel e a comparação de mercados."
+  altMobile: "Página inicial da vera.finance no celular, com o título, as 27 redes com preço online, o plano grátis e o botão Criar conta grátis."
 ficha:
   - rotulo: "Produto"
     valor: "vera.finance"
@@ -55,9 +57,17 @@ resultado:
   - "O app está no ar, com plano grátis que não expira e sem pedir senha de banco."
   - "A comparação já usa o preço online de 27 redes de supermercado."
   - "A nota fiscal entra na base de preços sem nome e sem CPF."
-galeriaTitulo: "As telas do app."
-galeriaNota: "Telas ilustrativas, com valores de exemplo. São as mesmas do site da vera.finance."
+galeriaTitulo: "O site no ar e as telas do app."
+galeriaNota: "As telas do app são ilustrativas, com valores de exemplo, como no próprio site da vera.finance."
 galeria:
+  - imagem: ./site.webp
+    tipo: desktop
+    alt: "Página inicial da vera.finance no computador: o título O melhor jeito de saber quanto ainda dá para gastar, ao lado de dois celulares com o painel e a comparação de mercados."
+    legenda: "A página inicial, no ar."
+  - imagem: ./site-celular.webp
+    tipo: celular
+    alt: "Página inicial da vera.finance no celular, com o título, as 27 redes com preço online, o plano grátis e o botão Criar conta grátis."
+    legenda: "A mesma página no celular."
   - imagem: ./painel.webp
     tipo: celular
     alt: "Painel da vera.finance: quanto ainda dá para gastar até o fim do mês, botão Ler nota e as categorias. Valores de exemplo."
@@ -66,8 +76,4 @@ galeria:
     tipo: celular
     alt: "Tela Comparar mercados: arroz branco 5 kg em três mercados de exemplo no raio de 5 km, com o mais barato em destaque."
     legenda: "O mesmo produto em cada mercado perto do CEP."
-  - imagem: ./painel-escuro.webp
-    tipo: celular
-    alt: "O mesmo painel da vera.finance no tema escuro. Valores de exemplo."
-    legenda: "O mesmo painel no tema escuro."
 ---

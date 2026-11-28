@@ -24,7 +24,7 @@ Tudo o que está marcado como `TODO` no código, num lugar só. Nada disso imped
 - [ ] **Números reais de resultado**, se os clientes autorizarem. Hoje o resultado é só qualitativo.
 - [ ] **Depoimentos reais**, se houver. O campo `depoimento` do case só aparece se for preenchido.
 - [ ] **Link público da Vó Neis:** confirmar se `cardapio-vo-neis.vercel.app` pode aparecer.
-- [ ] **vera.finance:** mandar o endereço certo do site. Hoje `vera-finance.onrender.com` responde como API. O nome e as telas já estão no case.
+- [x] **vera.finance:** endereço do site confirmado (`vera-finance-ckfn.onrender.com`). Nome, telas reais e link já estão no case.
 
 ## Conteúdo (`src/content/servicos/`)
 
