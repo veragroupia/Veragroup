@@ -1,0 +1,212 @@
+[
+ {
+  "code": "P01",
+  "linha": "A · Passagem (E39)",
+  "nome": "Passagem áurea",
+  "ideia": "Canal com a largura exata do ponto; o ponto fecha o v na seção áurea da altura.",
+  "arquivo": "p01.svg"
+ },
+ {
+  "code": "P02",
+  "linha": "A · Passagem (E39)",
+  "nome": "Saída",
+  "ideia": "O ponto já atravessou: metade fora do pé do v. Dinheiro saindo com destino.",
+  "arquivo": "p02.svg"
+ },
+ {
+  "code": "P03",
+  "linha": "A · Passagem (E39)",
+  "nome": "Comporta",
+  "ideia": "Braços em alturas diferentes; o ponto no canal, na altura do braço mais baixo.",
+  "arquivo": "p03.svg"
+ },
+ {
+  "code": "P04",
+  "linha": "A · Passagem (E39)",
+  "nome": "Canal negativo",
+  "ideia": "Cunha maciça atravessada por um canal; o ponto é a única coisa dentro dele.",
+  "arquivo": "p04.svg"
+ },
+ {
+  "code": "P05",
+  "linha": "A · Passagem (E39)",
+  "nome": "Portal inclinado",
+  "ideia": "Dois braços paralelos inclinados no ângulo da Syne; o ponto passa entre eles.",
+  "arquivo": "p05.svg"
+ },
+ {
+  "code": "P06",
+  "linha": "A · Passagem (E39)",
+  "nome": "Fenda de cima",
+  "ideia": "O ponto ainda acima do canal: o instante antes de entrar.",
+  "arquivo": "p06.svg"
+ },
+ {
+  "code": "P07",
+  "linha": "A · Passagem (E39)",
+  "nome": "Eixo deslocado",
+  "ideia": "Braço esquerdo leve, direito pesado; canal fora do centro.",
+  "arquivo": "p07.svg"
+ },
+ {
+  "code": "P08",
+  "linha": "A · Passagem (E39)",
+  "nome": "Corte",
+  "ideia": "O ponto é maior que o canal e corta os dois braços: ele interrompe o v.",
+  "arquivo": "p08.svg"
+ },
+ {
+  "code": "P09",
+  "linha": "A · Passagem (E39)",
+  "nome": "Passagem em itálico",
+  "ideia": "Todo o sistema inclinado 12°: a passagem ganha velocidade.",
+  "arquivo": "p09.svg"
+ },
+ {
+  "code": "P10",
+  "linha": "A · Passagem (E39)",
+  "nome": "Fechamento",
+  "ideia": "Canal justo: os braços tocam o ponto dos dois lados. O v só existe com o ponto.",
+  "arquivo": "p10.svg"
+ },
+ {
+  "code": "I01",
+  "linha": "B · Impulso (E37)",
+  "nome": "Impulso",
+  "ideia": "Braço do futuro mais deitado e mais longo; o ponto no fim dele.",
+  "arquivo": "i01.svg"
+ },
+ {
+  "code": "I02",
+  "linha": "B · Impulso (E37)",
+  "nome": "Impulso alinhado",
+  "ideia": "O ponto senta exatamente no topo do braço, com a mesma largura.",
+  "arquivo": "i02.svg"
+ },
+ {
+  "code": "I03",
+  "linha": "B · Impulso (E37)",
+  "nome": "Ganho",
+  "ideia": "O braço do futuro engrossa ao subir: ganha força no caminho.",
+  "arquivo": "i03.svg"
+ },
+ {
+  "code": "I04",
+  "linha": "B · Impulso (E37)",
+  "nome": "Canto",
+  "ideia": "O v do impulso cortado de um quadrado âmbar; o canto que sobra é o ponto.",
+  "arquivo": "i04.svg"
+ },
+ {
+  "code": "I05",
+  "linha": "B · Impulso (E37)",
+  "nome": "Partida curta",
+  "ideia": "Presente curto, futuro longo: proporção 1 : 1,618 entre os braços.",
+  "arquivo": "i05.svg"
+ },
+ {
+  "code": "I06",
+  "linha": "B · Impulso (E37)",
+  "nome": "Toque",
+  "ideia": "O ponto encosta no braço por um único canto: tensão máxima.",
+  "arquivo": "i06.svg"
+ },
+ {
+  "code": "I07",
+  "linha": "B · Impulso (E37)",
+  "nome": "Ângulo de Syne × 2",
+  "ideia": "Braço esquerdo a 25,2°, direito a 50,4°: o dobro do ângulo da fonte.",
+  "arquivo": "i07.svg"
+ },
+ {
+  "code": "I08",
+  "linha": "B · Impulso (E37)",
+  "nome": "Impulso + passagem",
+  "ideia": "A assimetria do E37 com o canal do E39: o ponto escapa pelo vão em direção ao alto.",
+  "arquivo": "i08.svg"
+ },
+ {
+  "code": "R01",
+  "linha": "C · Redução radical (E25)",
+  "nome": "Barra e ponto",
+  "ideia": "Uma diagonal da Syne e o ponto quadrado no pé, com a mesma largura do braço.",
+  "arquivo": "r01.svg"
+ },
+ {
+  "code": "R02",
+  "linha": "C · Redução radical (E25)",
+  "nome": "Barra áurea",
+  "ideia": "O ponto afastado da barra pela proporção áurea do braço.",
+  "arquivo": "r02.svg"
+ },
+ {
+  "code": "R03",
+  "linha": "C · Redução radical (E25)",
+  "nome": "Partida",
+  "ideia": "O ponto no alto, onde a barra começa: a decisão vem antes do caminho.",
+  "arquivo": "r03.svg"
+ },
+ {
+  "code": "R04",
+  "linha": "C · Redução radical (E25)",
+  "nome": "Pouso",
+  "ideia": "A barra termina sobre o ponto, recortada por ele.",
+  "arquivo": "r04.svg"
+ },
+ {
+  "code": "R05",
+  "linha": "C · Redução radical (E25)",
+  "nome": "Bota",
+  "ideia": "Barra e ponto fundidos num único corpo. Lê-se como bota ou L itálico: descartado.",
+  "arquivo": "r05.svg"
+ },
+ {
+  "code": "R06",
+  "linha": "C · Redução radical (E25)",
+  "nome": "Ascensão",
+  "ideia": "Barra subindo para a direita e o ponto no alto: barra-ponto lida como ambição.",
+  "arquivo": "r06.svg"
+ },
+ {
+  "code": "R07",
+  "linha": "C · Redução radical (E25)",
+  "nome": "Vértice implícito",
+  "ideia": "Barra à esquerda e ponto à direita, posicionados onde estaria o pé do outro braço: o olho completa o v.",
+  "arquivo": "r07.svg"
+ },
+ {
+  "code": "H01",
+  "linha": "D · Híbridos (E20, E01, E39 × E37)",
+  "nome": "Cunha-destino",
+  "ideia": "Quadrado partido por um canal em v; a cunha de baixo é o destino.",
+  "arquivo": "h01.svg"
+ },
+ {
+  "code": "H02",
+  "linha": "D · Híbridos (E20, E01, E39 × E37)",
+  "nome": "Fundo do vale",
+  "ideia": "Quadrado com canal em v; no fundo do canal sobra um quadrado: o ponto.",
+  "arquivo": "h02.svg"
+ },
+ {
+  "code": "H03",
+  "linha": "D · Híbridos (E20, E01, E39 × E37)",
+  "nome": "Pé quadrado",
+  "ideia": "Os braços pousam no ponto; o pé do v tem a largura exata do quadrado.",
+  "arquivo": "h03.svg"
+ },
+ {
+  "code": "H04",
+  "linha": "D · Híbridos (E20, E01, E39 × E37)",
+  "nome": "Placa de passagem",
+  "ideia": "A passagem (E39) vazada num quadrado de tinta: o ícone já é a placa.",
+  "arquivo": "h04.svg"
+ },
+ {
+  "code": "H05",
+  "linha": "D · Híbridos (E20, E01, E39 × E37)",
+  "nome": "Destrava",
+  "ideia": "O ponto no vértice, maior que o vão, recorta os dois braços: ele destrava o v.",
+  "arquivo": "h05.svg"
+ }
+]

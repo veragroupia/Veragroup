@@ -1,0 +1,352 @@
+[
+ {
+  "code": "E01",
+  "territorio": "1 · Vértice-destino",
+  "nome": "Pé-destino",
+  "nota": "O pé chato do v da Syne vira o ponto: as duas trajetórias terminam no mesmo bloco.",
+  "arquivo": "e01-pe-destino.svg"
+ },
+ {
+  "code": "E02",
+  "territorio": "1 · Vértice-destino",
+  "nome": "Vértice pendurado",
+  "nota": "Os braços se encontram e o ponto fica logo abaixo do vértice.",
+  "arquivo": "e02-vertice-pendurado.svg"
+ },
+ {
+  "code": "E03",
+  "territorio": "1 · Vértice-destino",
+  "nome": "Ponte",
+  "nota": "Os braços não se tocam; o ponto, mais largo que o vão, os une.",
+  "arquivo": "e03-ponte.svg"
+ },
+ {
+  "code": "E04",
+  "territorio": "1 · Vértice-destino",
+  "nome": "Cume",
+  "nota": "v invertido com o ponto no topo: ambição como montanha.",
+  "arquivo": "e04-cume.svg"
+ },
+ {
+  "code": "E05",
+  "territorio": "1 · Vértice-destino",
+  "nome": "Janela no pé",
+  "nota": "v maciço com o ponto vazado no pé: o destino como abertura.",
+  "arquivo": "e05-janela-no-pe.svg"
+ },
+ {
+  "code": "E06",
+  "territorio": "2 · Encaixe (o lugar exato)",
+  "nome": "Encaixe",
+  "nota": "O entalhe do v tem exatamente a forma do ponto: cada real tem um lugar.",
+  "arquivo": "e06-encaixe.svg"
+ },
+ {
+  "code": "E07",
+  "territorio": "2 · Encaixe (o lugar exato)",
+  "nome": "Entrando",
+  "nota": "O ponto paira na boca do v, no alto: dinheiro entrando no cofrinho.",
+  "arquivo": "e07-entrando.svg"
+ },
+ {
+  "code": "E08",
+  "territorio": "2 · Encaixe (o lugar exato)",
+  "nome": "Fenda",
+  "nota": "v maciço com fenda no topo e o ponto acima. Leitura de cofrinho literal demais.",
+  "arquivo": "e08-fenda.svg"
+ },
+ {
+  "code": "E09",
+  "territorio": "2 · Encaixe (o lugar exato)",
+  "nome": "Canal",
+  "nota": "Quadrado com canal em v; o ponto no fim do canal.",
+  "arquivo": "e09-canal.svg"
+ },
+ {
+  "code": "E10",
+  "territorio": "2 · Encaixe (o lugar exato)",
+  "nome": "Ligadura v.",
+  "nota": "O ponto entra no vazio sob o braço direito: v e ponto viram um só sinal.",
+  "arquivo": "e10-ligadura-v.svg"
+ },
+ {
+  "code": "E11",
+  "territorio": "3 · Trajetória contínua",
+  "nome": "Fio com destino",
+  "nota": "Um traço desenha o v e termina num bloco.",
+  "arquivo": "e11-fio-com-destino.svg"
+ },
+ {
+  "code": "E12",
+  "territorio": "3 · Trajetória contínua",
+  "nome": "Descida e chegada",
+  "nota": "Linha do presente desce e chega ao ponto.",
+  "arquivo": "e12-descida-e-chegada.svg"
+ },
+ {
+  "code": "E13",
+  "territorio": "3 · Trajetória contínua",
+  "nome": "Assinatura",
+  "nota": "O v continua em linha horizontal até o ponto, como uma assinatura.",
+  "arquivo": "e13-assinatura.svg"
+ },
+ {
+  "code": "E14",
+  "territorio": "3 · Trajetória contínua",
+  "nome": "Espiral ao ponto",
+  "nota": "Trajetória curva que fecha no ponto. Ilegível em 16 px.",
+  "arquivo": "e14-espiral-ao-ponto.svg"
+ },
+ {
+  "code": "E15",
+  "territorio": "3 · Trajetória contínua",
+  "nome": "Ziguezague",
+  "nota": "Dois vês em sequência terminando no ponto. Vira gráfico de crescimento.",
+  "arquivo": "e15-ziguezague.svg"
+ },
+ {
+  "code": "E16",
+  "territorio": "4 · Monolitos",
+  "nome": "Placa vazada",
+  "nota": "Quadrado com o v vazado e o ponto âmbar.",
+  "arquivo": "e16-placa-vazada.svg"
+ },
+ {
+  "code": "E17",
+  "territorio": "4 · Monolitos",
+  "nome": "Bloco entalhado",
+  "nota": "O próprio ponto, grande, com um v cortado de cima.",
+  "arquivo": "e17-bloco-entalhado.svg"
+ },
+ {
+  "code": "E18",
+  "territorio": "4 · Monolitos",
+  "nome": "Cunha com janela",
+  "nota": "v preenchido (cunha) com o ponto vazado dentro.",
+  "arquivo": "e18-cunha-com-janela.svg"
+ },
+ {
+  "code": "E19",
+  "territorio": "4 · Monolitos",
+  "nome": "Círculo mordido",
+  "nota": "Círculo com entalhe em v. Lembra personagem de jogo; descartado.",
+  "arquivo": "e19-circulo-mordido.svg"
+ },
+ {
+  "code": "E20",
+  "territorio": "4 · Monolitos",
+  "nome": "Quadrado partido",
+  "nota": "Quadrado cortado por dois traços em v; a cunha de baixo é âmbar.",
+  "arquivo": "e20-quadrado-partido.svg"
+ },
+ {
+  "code": "E21",
+  "territorio": "5 · Assimetria e escolha",
+  "nome": "Braço longo",
+  "nota": "O braço do futuro é mais alto que o do presente; o ponto no topo dele.",
+  "arquivo": "e21-braco-longo.svg"
+ },
+ {
+  "code": "E22",
+  "territorio": "5 · Assimetria e escolha",
+  "nome": "Raiz",
+  "nota": "Braço curto e braço longo: lê-se como sinal de raiz ou visto. Clichê.",
+  "arquivo": "e22-raiz.svg"
+ },
+ {
+  "code": "E23",
+  "territorio": "5 · Assimetria e escolha",
+  "nome": "Pesos diferentes",
+  "nota": "Braço fino (gasto) e braço grosso (destino).",
+  "arquivo": "e23-pesos-diferentes.svg"
+ },
+ {
+  "code": "E24",
+  "territorio": "5 · Assimetria e escolha",
+  "nome": "Degraus",
+  "nota": "Braço feito de blocos que sobem. Gráfico de crescimento: proibido.",
+  "arquivo": "e24-degraus.svg"
+ },
+ {
+  "code": "E25",
+  "territorio": "5 · Assimetria e escolha",
+  "nome": "Barra e ponto",
+  "nota": "Só a descida: uma diagonal e o ponto.",
+  "arquivo": "e25-barra-e-ponto.svg"
+ },
+ {
+  "code": "E26",
+  "territorio": "6 · Derivados do ponto da Syne",
+  "nome": "Ponto em marcha",
+  "nota": "O ponto inclinado no ângulo do v (25°): o ponto em movimento.",
+  "arquivo": "e26-ponto-em-marcha.svg"
+ },
+ {
+  "code": "E27",
+  "territorio": "6 · Derivados do ponto da Syne",
+  "nome": "Dois pontos",
+  "nota": "Ponto de partida e ponto de chegada na diagonal do v.",
+  "arquivo": "e27-dois-pontos.svg"
+ },
+ {
+  "code": "E28",
+  "territorio": "6 · Derivados do ponto da Syne",
+  "nome": "v de pontos",
+  "nota": "O v montado com três pontos inclinados.",
+  "arquivo": "e28-v-de-pontos.svg"
+ },
+ {
+  "code": "E29",
+  "territorio": "6 · Derivados do ponto da Syne",
+  "nome": "Ponto-assento",
+  "nota": "O ponto com um entalhe em v no topo: ele mesmo vira o lugar.",
+  "arquivo": "e29-ponto-assento.svg"
+ },
+ {
+  "code": "E30",
+  "territorio": "6 · Derivados do ponto da Syne",
+  "nome": "v. tipográfico",
+  "nota": "Controle: v e ponto da Syne, colados. Referência, não candidato.",
+  "arquivo": "e30-v-tipografico.svg"
+ },
+ {
+  "code": "E31",
+  "territorio": "7 · Alocação da renda",
+  "nome": "Três destinos",
+  "nota": "Retângulo dividido por um v: a cunha central é o destino.",
+  "arquivo": "e31-tres-destinos.svg"
+ },
+ {
+  "code": "E32",
+  "territorio": "7 · Alocação da renda",
+  "nome": "Grade de envelopes",
+  "nota": "Quatro blocos, um âmbar. Genérico demais.",
+  "arquivo": "e32-grade-de-envelopes.svg"
+ },
+ {
+  "code": "E33",
+  "territorio": "7 · Alocação da renda",
+  "nome": "Fluxos",
+  "nota": "Várias linhas convergindo no ponto. Some em tamanho pequeno.",
+  "arquivo": "e33-fluxos.svg"
+ },
+ {
+  "code": "E34",
+  "territorio": "7 · Alocação da renda",
+  "nome": "Forquilha",
+  "nota": "Uma linha que se abre em duas: decisão. Lembra Y e seta.",
+  "arquivo": "e34-forquilha.svg"
+ },
+ {
+  "code": "E35",
+  "territorio": "7 · Alocação da renda",
+  "nome": "Envelope",
+  "nota": "A aba em v do envelope: orçamento por envelopes. Ícone de e-mail.",
+  "arquivo": "e35-envelope.svg"
+ },
+ {
+  "code": "E36",
+  "territorio": "8 · Estabilidade × movimento",
+  "nome": "Parado e em marcha",
+  "nota": "Bloco reto e bloco inclinado lado a lado.",
+  "arquivo": "e36-parado-e-em-marcha.svg"
+ },
+ {
+  "code": "E37",
+  "territorio": "8 · Estabilidade × movimento",
+  "nome": "Braço veloz",
+  "nota": "v com o braço direito mais inclinado: aceleração.",
+  "arquivo": "e37-braco-veloz.svg"
+ },
+ {
+  "code": "E38",
+  "territorio": "8 · Estabilidade × movimento",
+  "nome": "Pedestal",
+  "nota": "v apoiado no ponto. Vira pessoa de braços abertos: proibido.",
+  "arquivo": "e38-pedestal.svg"
+ },
+ {
+  "code": "E39",
+  "territorio": "8 · Estabilidade × movimento",
+  "nome": "Passagem",
+  "nota": "O ponto atravessa o vão entre dois braços.",
+  "arquivo": "e39-passagem.svg"
+ },
+ {
+  "code": "E40",
+  "territorio": "8 · Estabilidade × movimento",
+  "nome": "Horizonte",
+  "nota": "Vale raso em v e o ponto nascendo entre as encostas.",
+  "arquivo": "e40-horizonte.svg"
+ },
+ {
+  "code": "E41",
+  "territorio": "9 · Módulo e padrão",
+  "nome": "Chevron-padrão",
+  "nota": "Módulo de v que se repete em faixa.",
+  "arquivo": "e41-chevron-padrao.svg"
+ },
+ {
+  "code": "E42",
+  "territorio": "9 · Módulo e padrão",
+  "nome": "Telha",
+  "nota": "Quarto de quadrado com um v; quatro telhas formam um losango.",
+  "arquivo": "e42-telha.svg"
+ },
+ {
+  "code": "E43",
+  "territorio": "9 · Módulo e padrão",
+  "nome": "Vê empilhados",
+  "nota": "Vês aninhados: ecoa, mas parece patente militar.",
+  "arquivo": "e43-ve-empilhados.svg"
+ },
+ {
+  "code": "E44",
+  "territorio": "9 · Módulo e padrão",
+  "nome": "Pixel-v",
+  "nota": "v desenhado em grade de pontos da Syne.",
+  "arquivo": "e44-pixel-v.svg"
+ },
+ {
+  "code": "E45",
+  "territorio": "9 · Módulo e padrão",
+  "nome": "Diagonal infinita",
+  "nota": "Faixas no ângulo do v com um bloco âmbar no cruzamento.",
+  "arquivo": "e45-diagonal-infinita.svg"
+ },
+ {
+  "code": "E46",
+  "territorio": "10 · Abstratos proprietários",
+  "nome": "Pino",
+  "nota": "Marcador de mapa: 'destino' literal. Clichê de aplicativo de mapas.",
+  "arquivo": "e46-pino.svg"
+ },
+ {
+  "code": "E47",
+  "territorio": "10 · Abstratos proprietários",
+  "nome": "Ampulheta",
+  "nota": "v e v invertido tocando no ponto: tempo. Lembra ampulheta comum.",
+  "arquivo": "e47-ampulheta.svg"
+ },
+ {
+  "code": "E48",
+  "territorio": "10 · Abstratos proprietários",
+  "nome": "Marcador",
+  "nota": "Fita de marcador com entalhe em v. Ícone de interface genérico.",
+  "arquivo": "e48-marcador.svg"
+ },
+ {
+  "code": "E49",
+  "territorio": "10 · Abstratos proprietários",
+  "nome": "Fita dobrada",
+  "nota": "Uma fita desce e dobra para subir; a dobra é o destino.",
+  "arquivo": "e49-fita-dobrada.svg"
+ },
+ {
+  "code": "E50",
+  "territorio": "10 · Abstratos proprietários",
+  "nome": "Nó",
+  "nota": "Dois braços que se cruzam e o ponto no cruzamento. Lembra X.",
+  "arquivo": "e50-no.svg"
+ }
+]
