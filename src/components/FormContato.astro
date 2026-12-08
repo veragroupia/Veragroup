@@ -15,6 +15,8 @@ const servicos = (await getCollection('servicos')).sort((a, b) => a.data.ordem -
 ---
 
 <form class="form-contato" action={`https://wa.me/${site.whatsapp.numero}`} method="get" target="_blank" novalidate data-form-contato>
+  <!-- Sem JavaScript, o envio abre o WhatsApp com esta mensagem já escrita. -->
+  <input type="hidden" name="text" value="Olá! Vim pelo site da Vera Group e quero conversar sobre o meu negócio." />
   <div class="grid gap-5 md:grid-cols-2">
     <Field label="Seu nome" name="nome" id="f-nome" required autocomplete="name" maxlength="60" />
     <Field label="Nome do negócio" name="negocio" id="f-negocio" required autocomplete="organization" maxlength="60" data-p-campo="empresa" />
@@ -175,7 +177,7 @@ const servicos = (await getCollection('servicos')).sort((a, b) => a.data.ordem -
       const url = `https://wa.me/${site.whatsapp.numero}?text=${encodeURIComponent(linhas.join('\n'))}`;
 
       if (WEBHOOK) {
-        const corpo = Object.fromEntries([...dados.entries()].filter(([k]) => k !== 'site' && k !== 'interesse'));
+        const corpo = Object.fromEntries([...dados.entries()].filter(([k]) => k !== 'site' && k !== 'interesse' && k !== 'text'));
         fetch(WEBHOOK, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
