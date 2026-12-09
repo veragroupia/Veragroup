@@ -1,0 +1,10 @@
+node_modules/
+build/
+.DS_Store
+.env
+out/stills/
+out/tmp/
+
+# Skills do Remotion: instaladas por `npx remotion skills add` (versões em skills-lock.json)
+.agents/
+.claude/

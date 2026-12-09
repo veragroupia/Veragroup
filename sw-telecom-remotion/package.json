@@ -1,0 +1,39 @@
+{
+  "name": "sw-telecom-remotion",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Anúncio vertical (Reels) da SW Telecom em Remotion",
+  "scripts": {
+    "studio": "remotion studio",
+    "render": "remotion render SwTelecomReels out/sw-telecom-reels.mp4 --codec h264 --crf 18",
+    "render:b": "remotion render SwTelecomGanchoB out/gancho-b.mp4 --codec h264 --crf 18",
+    "capa": "remotion still Capa out/capa.jpg --image-format jpeg --jpeg-quality 92",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@remotion/bundler": "4.0.549",
+    "@remotion/cli": "4.0.549",
+    "@remotion/effects": "4.0.549",
+    "@remotion/google-fonts": "4.0.549",
+    "@remotion/layout-utils": "4.0.549",
+    "@remotion/light-leaks": "4.0.549",
+    "@remotion/media": "4.0.549",
+    "@remotion/media-utils": "4.0.549",
+    "@remotion/motion-blur": "4.0.549",
+    "@remotion/noise": "4.0.549",
+    "@remotion/paths": "4.0.549",
+    "@remotion/renderer": "4.0.549",
+    "@remotion/shapes": "4.0.549",
+    "@remotion/transitions": "4.0.549",
+    "@remotion/zod-types": "4.0.549",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.549",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "typescript": "^7.0.2"
+  }
+}
