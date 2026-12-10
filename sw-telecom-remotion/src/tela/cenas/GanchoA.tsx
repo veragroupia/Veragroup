@@ -7,7 +7,9 @@ import {css, completo} from '../../lib/medir';
 import {medirPilha, Pilha, PESADA, type LinhaDef} from '../tipo';
 import {Bolhas, Girando, RABISCOS, Rabisco} from '../elementos';
 import {PALETAS} from '../paleta';
-import {TH, TW} from '../Sala';
+import {ABAIXO, ACIMA, TH, TH_TOTAL, TW} from '../quadro';
+
+const ALTO = Math.round(TH_TOTAL);
 import type {CenaProps} from './tipos';
 
 /**
@@ -32,7 +34,9 @@ const ENTRE = 1.05;
 const Conteudo: React.FC<{r: number}> = ({r}) => {
   const OFERTA = medirPilha(LINHAS, 500, CY, ENTRE).palavras[3];
   return (
-  <AbsoluteFill style={{background: CLARO.fundo}}>
+  <AbsoluteFill>
+    {/* o fundo cobre o quadro inteiro, acima e abaixo da área de desenho */}
+    <div style={{position: 'absolute', left: 0, right: 0, top: -ACIMA, bottom: -ABAIXO, background: CLARO.fundo}} />
     <Bolhas
       f={r}
       cor={CLARO.bolha}
@@ -67,20 +71,24 @@ const Congelado: React.FC<{f: number}> = ({f}) => {
   const pontos = Math.floor(f / 6) % 4;
   return (
     <AbsoluteFill>
-      <HtmlInCanvas width={TW} height={TH} effects={[chromaticAberration({amount: ca})]}>
+      <div style={{position: 'absolute', left: 0, top: -ACIMA, width: TW, height: ALTO}}>
+      <HtmlInCanvas width={TW} height={ALTO} effects={[chromaticAberration({amount: ca})]}>
         <AbsoluteFill style={{background: '#000'}}>
           {bordas.slice(0, -1).map((a, i) => {
             const b = bordas[i + 1];
             const desloca = rasgo && acaso(k * 13.7 + i * 2.1) < 0.4 ? (acaso(k * 5.3 + i * 3.7) - 0.5) * 160 : 0;
             return (
               <AbsoluteFill key={i} style={{clipPath: `inset(${(a * 100).toFixed(2)}% 0 ${(100 - b * 100).toFixed(2)}% 0)`, transform: `translateX(${desloca}px)`}}>
-                <Conteudo r={fz} />
+                <div style={{position: 'absolute', left: 0, top: ACIMA, width: TW, height: TH}}>
+                  <Conteudo r={fz} />
+                </div>
               </AbsoluteFill>
             );
           })}
           <AbsoluteFill style={{background: `rgba(10,12,13,${escuro})`}} />
         </AbsoluteFill>
       </HtmlInCanvas>
+      </div>
       <Girando f={f} cx={TW / 2} cy={1130} cor="#FFFFFF" op={prog(f, G.congela + 3, G.congela + 7)} />
       <div style={{...css(tp, 40), position: 'absolute', top: 1220, width: TW, textAlign: 'center', color: '#E6E9EC', opacity: prog(f, G.congela + 6, G.congela + 10)}}>
         Carregando<span style={{display: 'inline-block', width: 50, textAlign: 'left'}}>{'.'.repeat(pontos)}</span>
@@ -98,13 +106,12 @@ export const GanchoA: React.FC<CenaProps> = ({r, pal}) => {
         r={r}
         cy={740}
         pal={pal}
-        sai={G.duracao - 6}
         linhas={[
           {p: [{t: 'Travou,', f: G.travou, tam: 150, ent: 'zoom', tipo: PESADA}]},
           {p: [{t: 'né?', f: G.ne, tam: 330, cor: 'destaque', ent: 'zoom'}]},
         ]}
       />
-      <Girando f={G.corte} cx={TW / 2} cy={1180} cor={pal.apoio} op={0.5 * prog(r, G.corte, G.corte + 4) * (1 - prog(r, G.duracao - 6, G.duracao - 1))} />
+      <Girando f={G.corte} cx={TW / 2} cy={1180} cor={pal.apoio} op={0.5 * prog(r, G.corte, G.corte + 4)} />
     </AbsoluteFill>
   );
 };

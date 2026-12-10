@@ -16,19 +16,23 @@ Página https://swtelecom.com.br/internet-residencial/ lida em 9 e de novo em 10
 - "Planos válidos para área urbana com rede de fibra óptica ativa." Confere.
 - **Divergência:** na página, o selo "O mais pedido!" está no **Combo Power Cinema** (R$ 139,99), não no Up Cinema. O anúncio segue o briefing e a narração ("o combo mais pedido"). O selo é uma prop (`plano.mostrarSelo`); com `false`, o texto vira "MAIS PEDIDO" sem o selo, mas a narração continua dizendo "o combo mais pedido". Se a página estiver certa, o ideal é regravar essa frase.
 
+## Esta versão
+
+Refeita no estilo do vídeo de referência enviado: motion graphics passando numa tela filmada de lado num quarto escuro, com cortes secos entre ângulos e telas que trocam a cada 1 ou 2 s, alternando fundo claro, escuro e verde. Narração, trilha, efeitos e `timing.json` são os mesmos da versão anterior; só a imagem mudou. Detalhes do que veio da referência em `REFERENCIAS.md`.
+
 ## O que diferiu do pedido
 
 1. **Selo "O mais pedido!"**: ver acima.
 2. **Narração acelerada.** O áudio enviado tinha cerca de 35 s. Para caber em 20–28 s, o corpo foi acelerado 1,27x (sem mudar o tom) e as pausas foram encurtadas. Transcrição automática dos masters confirma todas as palavras inteligíveis e na ordem.
 3. **Gancho A corta a frase.** O travamento acontece dentro de "interNEt", e "pra quem mora em Salto e Itu" não é falado no gancho A (Salto e Itu aparece falado e escrito mais à frente, e no gancho B).
 4. **Gancho B tem uma fala nova** ("Salto e Itu: sua internet cai?"), gerada no ElevenLabs com voz feminina. Custou 80 créditos.
-5. **Trilha e efeitos sonoros sintetizados em código** (`scripts/montar_audio.py`), sem biblioteca de áudio externa: sem risco de direitos, mas não é uma trilha de produtora. Trilha a 128,6 BPM presa à grade de 30 fps, ducking sob a voz, master em −14 LUFS e true peak −1,2 dBFS.
-6. **Áudio não foi ouvido por ouvido humano.** Foi checado por medição (LUFS, picos, espectro por trecho) e transcrição automática. Vale ouvir antes de subir.
-7. **Referências não foram assistidas.** A pesquisa leu apenas o texto publicado sobre cada peça (detalhes em `REFERENCIAS.md`).
-8. **Textos na tela além da narração**: "COBRANÇA FIXA" (frase autorizada), "26 canais no App Watch" (fato da página) e "swtelecom.com.br" sob o botão.
-9. **Último segundo**: a última imagem fica 1 s na tela, mas o botão continua pulsando de leve (o briefing pede "nada parado por mais de 20 frames").
-10. **Render por software.** Os efeitos de WebGL (motion blur por subquadros, aberração cromática, light leak, grão) rodam com `--gl=swangle`, sem GPU. O resultado é o mesmo; só é mais lento (cerca de 1 s por quadro).
-11. **Skills do Remotion**: as regras "text-animations" e "voiceover" citadas no briefing não existiam no pacote de skills instalado; segui as demais regras de animação, tempo, áudio, fontes e medição de texto.
+5. **Trilha e efeitos sonoros sintetizados em código** (`scripts/montar_audio.py`), sem biblioteca de áudio externa: sem risco de direitos, mas não é uma trilha de produtora. Master em −14 LUFS.
+6. **Áudio não foi ouvido por ouvido humano.** Foi checado por medição (LUFS, picos) e transcrição automática. Vale ouvir antes de subir.
+7. **Quarto, tela e teclado são desenhados em código**, não filmados. Não há imagem de terceiros. A moldura da tela e o teclado passam pelas faixas de segurança do Reels; nenhum texto, preço, botão ou logo passa (conferido quadro a quadro com as guias).
+8. **Textos na tela além da narração**: "Cobrança fixa" e "Sem pegadinha" no cartão do contrato (frases autorizadas), "Combo Up Cinema · 350 mega" sobre o preço, "26 canais no App Watch" (fato da página), "Itu e Salto" no fim e "swtelecom.com.br" sob o botão.
+9. **Último segundo**: a última imagem fica 1 s na tela, mas o botão continua pulsando de leve.
+10. **A versão anterior foi substituída**, como pedido: saíram o feixe de luz contínuo e o corte do spinner para o feixe. O "travamento falso" do gancho continua, agora congelando o que passa na tela (a câmera continua se mexendo).
+11. **Render por software.** O travamento (rasgos e separação RGB) usa HTML-in-canvas e roda com `--gl=swangle`, sem GPU.
 12. **Licença do Remotion**: uso comercial por empresa com mais de 3 pessoas exige a Company License (remotion.pro).
 
 ## Como renderizar de novo

@@ -5,11 +5,12 @@ import {prog} from '../../lib/util';
 import {Pilha} from '../tipo';
 import {Bolhas, Pilula, Selo, fora} from '../elementos';
 import type {CenaProps} from './tipos';
+import {saida} from '../transicoes';
 
 /** "Com Telecine e Universal+": o que vem junto entra em órbita em volta da TV. */
-export const SAI = 473;
+export const SAI = saida('canais', 473);
 const C = {x: 500, y: 880};
-const R = 300;
+const R = 310;
 
 export const Canais: React.FC<CenaProps> = ({r, pal}) => {
   const {props} = useAnuncio();
@@ -24,7 +25,7 @@ export const Canais: React.FC<CenaProps> = ({r, pal}) => {
   return (
     <AbsoluteFill>
       <Bolhas f={r} cor={pal.bolha} entra={420} itens={[{x: 960, y: 1450, r: 270}, {x: 40, y: 1250, r: 140}, {x: 900, y: 80, r: 160}]} />
-      <Pilha r={r} cy={330} pal={pal} sai={SAI} linhas={[{p: [{t: 'Com', f: dita('canais', 0), tam: 120, cor: 'apoio'}]}]} />
+      <Pilha r={r} cy={330} pal={pal} sai={SAI} linhas={[{p: [{t: 'Com', f: dita('canais', 0), tam: 140, cor: 'apoio'}]}]} />
       <svg width={1000} height={1560} style={{position: 'absolute', inset: 0, opacity: 1 - u}}>
         <g transform={`rotate(${-90 - r * 0.9} ${C.x} ${C.y})`}>
           <circle cx={C.x} cy={C.y} r={R} fill="none" stroke={pal.tinta} strokeOpacity={0.25} strokeWidth={4} pathLength={1} strokeDasharray="1 1" strokeDashoffset={1 - anel} />
@@ -33,12 +34,12 @@ export const Canais: React.FC<CenaProps> = ({r, pal}) => {
           ))}
         </g>
       </svg>
-      <Selo r={r} f={dita('canais', 0) + 2} cx={C.x} cy={C.y} R={150} icone="serie" cor={pal.tinta} corIcone={pal.bolha} sai={SAI} />
+      <Selo r={r} f={dita('canais', 0) + 2} cx={C.x} cy={C.y} R={175} icone="serie" cor={pal.tinta} corIcone={pal.bolha} sai={SAI} />
       {inc.map((txt, i) => {
         const p = posicoes[i];
         if (!p) return null;
         const a = (p.ang * Math.PI) / 180;
-        return <Pilula key={txt} r={r} f={p.f} cx={C.x + R * Math.cos(a)} cy={C.y + R * Math.sin(a)} texto={txt} tam={i === 2 ? 46 : 56} pal={pal} sai={SAI} cheia={i < 2} />;
+        return <Pilula key={txt} r={r} f={p.f} cx={C.x + R * Math.cos(a)} cy={C.y + R * Math.sin(a)} texto={txt} tam={i === 2 ? 54 : 66} pal={pal} sai={SAI} cheia={i < 2} />;
       })}
     </AbsoluteFill>
   );

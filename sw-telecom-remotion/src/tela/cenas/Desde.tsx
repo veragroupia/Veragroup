@@ -6,9 +6,10 @@ import {entraSai, limitar, prog} from '../../lib/util';
 import {Pilha, PESADA, borrao} from '../tipo';
 import {RABISCOS, Rabisco, fora} from '../elementos';
 import type {CenaProps} from './tipos';
+import {saida} from '../transicoes';
 
 /** "Desde 2003": os anos rolam como um seletor e param no ano certo, na palavra "três". */
-export const SAI = 339;
+export const SAI = saida('desde', 339);
 const PASSO = 250;
 const TAM = 250;
 const CY = 880;

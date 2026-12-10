@@ -6,9 +6,10 @@ import {mola, prog, saiForte} from '../../lib/util';
 import {Pilha, borrao, MEDIA, PESADA} from '../tipo';
 import {Traco, desde, fora} from '../elementos';
 import type {CenaProps} from './tipos';
+import {saida} from '../transicoes';
 
 /** "E sem pegadinha no contrato": um contrato limpo sobe na tela e os itens recebem o check. */
-export const SAI = 267;
+export const SAI = saida('pegadinha', 267);
 const ITENS = ['Cobrança fixa', 'Sem pegadinha'];
 
 export const Pegadinha: React.FC<CenaProps> = ({r, pal}) => {
@@ -75,7 +76,7 @@ export const Pegadinha: React.FC<CenaProps> = ({r, pal}) => {
       ) : null}
       <Pilha
         r={r}
-        cy={1330}
+        cy={1270}
         pal={pal}
         sai={SAI}
         linhas={[{p: [{t: 'no', f: dita('pegadinha', 3), tam: 110, tipo: MEDIA}, {t: 'contrato.', f: dita('pegadinha', 4), tam: 110, ent: 'dir'}]}]}

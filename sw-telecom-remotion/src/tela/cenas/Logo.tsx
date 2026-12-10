@@ -5,10 +5,11 @@ import {mola, prog, saiForte} from '../../lib/util';
 import {Pilha} from '../tipo';
 import {Bolhas, desde, fora} from '../elementos';
 import type {CenaProps} from './tipos';
+import {saida} from '../transicoes';
 
 /** "Com a SW Telecom": o logo oficial entra inteiro, sem alteração, sobre a tela clara. */
 const S = seg('swTelecom');
-export const SAI_LOGO = 34;
+export const SAI_LOGO = saida('logo', 34);
 
 export const Logo: React.FC<CenaProps> = ({r, pal}) => {
   const t = desde(r, palavra('swTelecom', 2));
@@ -29,16 +30,17 @@ export const Logo: React.FC<CenaProps> = ({r, pal}) => {
           {x: 120, y: 160, r: 200},
         ]}
       />
-      <Pilha r={r} cy={470} pal={pal} sai={SAI_LOGO - 2} linhas={[{p: [{t: 'Com a', f: S.ini - 3, tam: 96, cor: 'apoio'}]}]} />
+      <Pilha r={r} cy={450} pal={pal} sai={SAI_LOGO - 2} linhas={[{p: [{t: 'Com a', f: S.ini - 3, tam: 130, cor: 'apoio'}]}]} />
       {t >= 0 && u < 1 ? (
         <Img
           src={staticFile('logo.svg')}
           style={{
             position: 'absolute',
-            left: 500 - 360,
-            top: 760 - 191,
-            width: 720,
-            transform: `scale(${(0.6 + 0.4 * m) * soco * (1 + 0.2 * u)})`,
+            left: 500 - 400,
+            top: 780 - 212,
+            width: 800,
+            // empurra devagar enquanto fica na tela, para nada ficar parado
+            transform: `scale(${(0.6 + 0.4 * m) * soco * (1 + 0.2 * u) * (1 + 0.0022 * Math.max(0, t))})`,
             opacity: prog(t, 0, 3) * (1 - u),
             filter: `blur(${(10 * (1 - nitido) + 14 * u).toFixed(1)}px)`,
           }}

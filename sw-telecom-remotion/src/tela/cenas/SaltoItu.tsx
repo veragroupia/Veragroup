@@ -6,9 +6,10 @@ import {Pilha} from '../tipo';
 import {Bolhas, Pilula, Selo, Traco, desde, fora} from '../elementos';
 import {useAnuncio} from '../../lib/tempo';
 import type {CenaProps} from './tipos';
+import {saida} from '../transicoes';
 
 /** "Em Salto e Itu": um anel em volta do sinal; os pinos das duas cidades caem nele. */
-export const SAI = 296;
+export const SAI = saida('saltoItu', 296);
 const C = {x: 500, y: 900};
 const R = 290;
 

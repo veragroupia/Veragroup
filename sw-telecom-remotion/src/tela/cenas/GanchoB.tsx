@@ -5,7 +5,7 @@ import {css, completo} from '../../lib/medir';
 import {prog} from '../../lib/util';
 import {Pilha} from '../tipo';
 import {Bolhas, Girando, Traco} from '../elementos';
-import {TW} from '../Sala';
+import {TW} from '../quadro';
 import type {CenaProps} from './tipos';
 
 /**
@@ -41,8 +41,8 @@ export const GanchoB: React.FC<CenaProps> = ({r, pal}) => {
       <AbsoluteFill style={{transform: `translateY(${queda * 1.3}px) rotate(${-q * 1.4}deg)`, transformOrigin: '50% 75%'}}>
         <Traco nome="sinal" cx={500} cy={1200} larg={250} desenho={prog(r, 4, 16)} cor={pal.destaque} esp={14} opTracos={barras} />
       </AbsoluteFill>
-      <Girando f={r} cx={TW / 2} cy={1050} R={60} cor="#FFFFFF" op={prog(r, G.cai + 16, G.cai + 20) * (1 - prog(r, G.duracao - 4, G.duracao))} />
-      <div style={{...css(ti, 42), position: 'absolute', top: 1150, width: TW, textAlign: 'center', color: '#E6E9EC', opacity: prog(r, G.cai + 18, G.cai + 22) * (1 - prog(r, G.duracao - 4, G.duracao))}}>
+      <Girando f={r} cx={TW / 2} cy={1050} R={60} cor="#FFFFFF" op={prog(r, G.cai + 16, G.cai + 20)} />
+      <div style={{...css(ti, 42), position: 'absolute', top: 1150, width: TW, textAlign: 'center', color: '#E6E9EC', opacity: prog(r, G.cai + 18, G.cai + 22)}}>
         Carregando<span style={{display: 'inline-block', width: 50, textAlign: 'left'}}>{'.'.repeat(pontos)}</span>
       </div>
     </AbsoluteFill>

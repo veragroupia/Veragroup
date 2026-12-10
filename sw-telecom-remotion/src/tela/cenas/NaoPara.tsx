@@ -5,13 +5,14 @@ import {prog} from '../../lib/util';
 import {Pilha} from '../tipo';
 import {Bolhas, Etiqueta, Selo, fora} from '../elementos';
 import type {CenaProps} from './tipos';
+import {saida} from '../transicoes';
 
 /**
  * "...que não para no jogo, não para na série, não para no vídeo."
  * O título fica; no centro, um selo com ícone que troca a cada item (jogo, série, vídeo),
  * com a etiqueta embaixo. Cada "não para" dá um soco no título.
  */
-export const SAI = 198;
+export const SAI = saida('naoPara', 198);
 const ITENS = [
   {seg: 'jogo', icone: 'jogo' as const, rotulo: 'no jogo', pal: 6},
   {seg: 'serie', icone: 'serie' as const, rotulo: 'na série', pal: 2},
@@ -55,7 +56,7 @@ export const NaoPara: React.FC<CenaProps> = ({r, pal}) => {
         return (
           <React.Fragment key={it.seg}>
             <Selo r={r} f={ini} cx={500} cy={860} R={190} icone={it.icone} cor={pal.destaque} corIcone="#0B0D0F" sai={fim} />
-            <Etiqueta r={r} f={Math.min(rot, ini)} cx={500} cy={1250} texto={it.rotulo} tam={96} fundo="#FFFFFF" cor="#0B0D0F" rot={i % 2 ? 2.5 : -2.5} sai={prox ? dita(prox.seg, 0) : SAI} />
+            <Etiqueta r={r} f={Math.min(rot, ini)} cx={500} cy={1210} texto={it.rotulo} tam={96} fundo="#FFFFFF" cor="#0B0D0F" rot={i % 2 ? 2.5 : -2.5} sai={prox ? dita(prox.seg, 0) : SAI} />
           </React.Fragment>
         );
       })}

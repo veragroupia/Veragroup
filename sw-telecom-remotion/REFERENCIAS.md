@@ -2,7 +2,21 @@
 
 Pesquisa feita em 9 de dezembro de 2026 para o anúncio vertical da SW Telecom.
 
-**Como ler:** nenhum dos vídeos foi assistido. O ambiente de pesquisa só lê o texto das páginas, então tudo abaixo vem da descrição publicada por quem fez ou analisou cada peça. Onde a página não fala de ritmo, transição ou tipografia, está dito. O que aproveito é a ideia, nunca o layout, a cor ou o texto.
+**Como ler:** os vídeos das tabelas abaixo não foram assistidos. O ambiente de pesquisa só lê o texto das páginas, então tudo abaixo vem da descrição publicada por quem fez ou analisou cada peça. Onde a página não fala de ritmo, transição ou tipografia, está dito. O que aproveito é a ideia, nunca o layout, a cor ou o texto.
+
+## Referência principal desta versão: o vídeo enviado pelo cliente
+
+Esta versão segue o estilo do vídeo enviado em 10 de dezembro (cerca de 50 s, vertical). Desta vez o vídeo foi analisado por quadros extraídos dele (cortes, ritmo, tipografia, transições). Nada dele foi copiado: nem textos, nem layout, nem a cor vermelha, nem a marca. O que vem dele é a gramática.
+
+| O que o vídeo faz | Como entrou no anúncio |
+|---|---|
+| O motion passa numa tela de notebook filmada de lado, num quarto escuro, com luz de persiana na parede e teclado desfocado à frente. Câmera na mão. | A tela em perspectiva, a persiana, o teclado e a câmera na mão são desenhados em código (`src/tela/Sala.tsx`, `scripts/sala.py`). Não há filmagem de terceiros. |
+| Cortes secos entre ângulos diferentes da mesma tela, com a lente procurando o foco logo depois. | 12 planos com corte seco e 4 quadros de foco voltando (`src/tela/camera.ts`). |
+| O fundo da tela troca entre claro e escuro a cada 1 ou 2 s, com manchas de cor desfocadas. | 16 cenas alternando claro, escuro e verde da marca, cada uma com um ou dois segundos (`src/tela/roteiro.ts`). Manchas verdes no lugar das vermelhas. |
+| Grotesca pesada em caixa alta e baixa, tamanhos misturados, palavra entrando com desfoque. | Archivo 800 apertada, palavra a palavra no tempo da narração, com desfoque de movimento direcional. |
+| Ano rolando com desfoque até parar. | "Desde 2003": os anos rolam e travam em 2003. |
+| Ícone em círculo que troca, anel orbital, etiquetas de marca-texto empilhadas, setas e círculos à mão, cursor clicando. | "Não para" com jogo, série e vídeo trocando no círculo; Telecine e Universal+ na órbita; "Combo Up Cinema" e "O mais pedido!" como etiquetas; seta à mão; cursor clicando em "Assinar já!". |
+| Transição de zoom com desfoque entre telas. | Quando a cena troca sem trocar o ângulo, a tela dá um "puxão" de zoom com desfoque. |
 
 ## Remotion: showcase e galeria de prompts
 

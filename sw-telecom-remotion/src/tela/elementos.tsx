@@ -167,7 +167,7 @@ export const Etiqueta: React.FC<{
   larguraMin?: number;
   tipo?: typeof PESADA;
   maxLarg?: number;
-}> = ({r, f, cx, cy, texto, tam: tamPedido, fundo, cor, rot = 0, sai, tipo = PESADA, maxLarg = 860}) => {
+}> = ({r, f, cx, cy, texto, tam: tamPedido, fundo, cor, rot = 0, sai, tipo = PESADA, maxLarg = 820}) => {
   const t = desde(r, f);
   if (t < 0) return null;
   const u = fora(r, sai);

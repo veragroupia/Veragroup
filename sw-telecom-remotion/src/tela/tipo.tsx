@@ -24,7 +24,7 @@ export type Pal = {
   inclina?: number;
 };
 
-export type LinhaDef = {p: Pal[]; al?: 'esq' | 'centro' | 'dir'; dx?: number; dy?: number};
+export type LinhaDef = {p: Pal[]; al?: 'esq' | 'centro' | 'dir'; dx?: number; dy?: number; /** multiplica o espaço entre palavras */ esp?: number};
 
 /** Filtros SVG de desfoque direcional (motion blur barato), níveis 1..14. */
 export const FiltrosMovimento: React.FC = () => (
@@ -91,7 +91,7 @@ export const anima = (r: number, f: number, ent: Entrada, tam: number, sai?: num
 export type Medida = {pal: Pal; tp: Required<Tipo>; w: number; x: number; base: number};
 
 /** Largura máxima de um bloco de texto na tela (TW = 1000, com respiro dos dois lados). */
-export const LARGURA_UTIL = 870;
+export const LARGURA_UTIL = 830;
 
 /** Mede e posiciona uma pilha de linhas. Devolve as palavras com x (esquerda) e linha de base. */
 export const medirPilha = (
@@ -105,7 +105,7 @@ export const medirPilha = (
   const largBruta = Math.max(
     ...linhas.map((l) => {
       const maior = Math.max(...l.p.map((p) => p.tam));
-      const esp = largura(' ', completo(PESADA), maior) * 0.9;
+      const esp = largura(' ', completo(PESADA), maior) * 0.9 * (l.esp ?? 1);
       return l.p.reduce((a, p) => a + largura(p.t, completo(p.tipo ?? PESADA), p.tam), 0) + esp * (l.p.length - 1);
     }),
   );
@@ -120,7 +120,7 @@ export const medirPilha = (
       return {pal: p, tp, w: largura(p.t, tp, p.tam)};
     });
     const maior = Math.max(...l.p.map((p) => p.tam));
-    const espaco = largura(' ', completo(PESADA), maior) * 0.9;
+    const espaco = largura(' ', completo(PESADA), maior) * 0.9 * (l.esp ?? 1);
     const w = ms.reduce((a, m) => a + m.w, 0) + espaco * (ms.length - 1);
     return {l, ms, w, maior, espaco};
   });

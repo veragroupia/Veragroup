@@ -5,9 +5,10 @@ import {prog} from '../../lib/util';
 import {Pilha} from '../tipo';
 import {Bolhas, Girando, Rabisco, desde, fora} from '../elementos';
 import type {CenaProps} from './tipos';
+import {saida} from '../transicoes';
 
 /** "Isso não acontece." O "não" bate, a tela treme e o spinner é riscado. */
-export const SAI = 67;
+export const SAI = saida('naoAcontece', 67);
 export const NaoAcontece: React.FC<CenaProps> = ({r, pal}) => {
   const a = ancora('naoAcontece');
   const t = r - a;

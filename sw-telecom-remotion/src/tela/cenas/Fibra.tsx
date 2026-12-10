@@ -5,9 +5,10 @@ import {prog, saiForte} from '../../lib/util';
 import {Pilha} from '../tipo';
 import {Bolhas, fora} from '../elementos';
 import type {CenaProps} from './tipos';
+import {saida} from '../transicoes';
 
 /** "É fibra óptica": três fios de luz atravessam a tela, com pulsos correndo neles. */
-export const SAI = 99;
+export const SAI = saida('fibra', 99);
 const onda = (y0: number, amp: number, fase: number, r: number) => {
   let d = '';
   for (let i = 0; i <= 40; i++) {

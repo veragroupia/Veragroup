@@ -6,9 +6,10 @@ import {entraSai, prog} from '../../lib/util';
 import {Pilha} from '../tipo';
 import {Bolhas, Botao, Cursor, Onda, fora} from '../elementos';
 import type {CenaProps} from './tipos';
+import {saida} from '../transicoes';
 
 /** "Toca no link e assina já": tela verde, o cursor vai até o botão e clica no "já". */
-export const SAI = 631;
+export const SAI = saida('cta', 631);
 export const Cta: React.FC<CenaProps> = ({r, pal}) => {
   const {props} = useAnuncio();
   const ja = dita('toca', 5);

@@ -6,9 +6,10 @@ import {Odometro} from '../../componentes/Odometro';
 import {PESADA, Pilha, borrao} from '../tipo';
 import {Bolhas, Onda, fora} from '../elementos';
 import type {CenaProps} from './tipos';
+import {saida} from '../transicoes';
 
 /** "Tem 350 mega": as casas do número giram e travam uma a uma, no ritmo da fala. */
-export const SAI = 419;
+export const SAI = saida('mega', 419);
 export const Mega: React.FC<CenaProps> = ({r, pal}) => {
   const {props} = useAnuncio();
   const digitos = String(props.plano.velocidade).split('').map(Number);

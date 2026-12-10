@@ -5,9 +5,10 @@ import {acaso, prog} from '../../lib/util';
 import {Pilha} from '../tipo';
 import {fora} from '../elementos';
 import type {CenaProps} from './tipos';
+import {saida} from '../transicoes';
 
 /** "Ultra rápida": a tela vira um túnel de riscos de velocidade; "rápida" entra inclinada. */
-export const SAI = 226;
+export const SAI = saida('ultra', 226);
 export const Ultra: React.FC<CenaProps> = ({r, pal}) => {
   const u = fora(r, SAI);
   const riscos = Array.from({length: 16}, (_, i) => {

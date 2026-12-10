@@ -6,9 +6,10 @@ import {prog} from '../../lib/util';
 import {Pilha, PESADA, medirPilha, Palavra} from '../tipo';
 import {Bolhas, Onda, RABISCOS, Rabisco, fora} from '../elementos';
 import type {CenaProps} from './tipos';
+import {saida} from '../transicoes';
 
 /** O preço: bate na sílaba "cen-", fica mais de 2,5 s na tela, com as letras miúdas legíveis. */
-export const SAI = 579;
+export const SAI = saida('preco', 579);
 export const Preco: React.FC<CenaProps> = ({r, pal}) => {
   const {props} = useAnuncio();
   const a = ancora('preco');
@@ -24,6 +25,7 @@ export const Preco: React.FC<CenaProps> = ({r, pal}) => {
           {t: pr.inteiro, f: a, tam: 330, ent: 'zoom'},
           {t: pr.centavos + '*', f: a + 4, tam: 140, cor: 'destaque', ent: 'zoom'},
         ],
+        esp: 0.3,
       },
     ],
     500,
@@ -32,7 +34,7 @@ export const Preco: React.FC<CenaProps> = ({r, pal}) => {
   // sobrescritos: alinha o topo de "R$" e ",99" ao topo do número
   const cap = metricas(completo(PESADA)).cap;
   const topoNumero = linha.palavras[1].base - cap * linha.palavras[1].pal.tam;
-  const ajustados = linha.palavras.map((m, i) => (i === 1 ? m : {...m, base: topoNumero + cap * m.pal.tam, x: m.x + (i === 0 ? 34 : -40) * linha.fator}));
+  const ajustados = linha.palavras.map((m, i) => (i === 1 ? m : {...m, base: topoNumero + cap * m.pal.tam, x: m.x + (i === 0 ? -6 : -4) * linha.fator}));
   const ti = completo({familia: 'Inter', peso: 500});
   const N = ajustados[1];
   return (

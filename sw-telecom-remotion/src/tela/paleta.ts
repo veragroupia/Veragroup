@@ -1,5 +1,5 @@
 import {cores} from '../theme';
-import type {Fundo} from './Sala';
+import type {Fundo} from './quadro';
 
 /**
  * Cores do que passa na tela. Tudo derivado do logo (carvão, verde, branco).

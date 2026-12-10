@@ -1,6 +1,6 @@
 import type React from 'react';
 import type {Paleta} from '../paleta';
-import type {Fundo} from '../Sala';
+import type {Fundo} from '../quadro';
 
 /** `r`: quadro da cena (no gancho, o quadro absoluto; no miolo, relativo ao T0). */
 export type CenaProps = {r: number; pal: Paleta};
