@@ -1,0 +1,432 @@
+[
+ {
+  "texto": "Olha",
+  "inicio": 0.0,
+  "fim": 0.16
+ },
+ {
+  "texto": "só",
+  "inicio": 0.16,
+  "fim": 0.6
+ },
+ {
+  "texto": "essa",
+  "inicio": 0.6,
+  "fim": 0.8
+ },
+ {
+  "texto": "oferta",
+  "inicio": 0.8,
+  "fim": 1.08
+ },
+ {
+  "texto": "de",
+  "inicio": 1.08,
+  "fim": 1.3
+ },
+ {
+  "texto": "internet",
+  "inicio": 1.3,
+  "fim": 1.62
+ },
+ {
+  "texto": "pra",
+  "inicio": 1.62,
+  "fim": 1.98
+ },
+ {
+  "texto": "quem",
+  "inicio": 1.98,
+  "fim": 2.16
+ },
+ {
+  "texto": "mora",
+  "inicio": 2.16,
+  "fim": 2.44
+ },
+ {
+  "texto": "em",
+  "inicio": 2.44,
+  "fim": 2.48
+ },
+ {
+  "texto": "Salto",
+  "inicio": 2.48,
+  "fim": 2.98
+ },
+ {
+  "texto": "e",
+  "inicio": 2.98,
+  "fim": 3.0
+ },
+ {
+  "texto": "Itu!",
+  "inicio": 3.0,
+  "fim": 3.18
+ },
+ {
+  "texto": "Travou,",
+  "inicio": 3.9,
+  "fim": 4.5
+ },
+ {
+  "texto": "né?",
+  "inicio": 4.52,
+  "fim": 4.72
+ },
+ {
+  "texto": "Com",
+  "inicio": 5.24,
+  "fim": 5.54
+ },
+ {
+  "texto": "a",
+  "inicio": 5.54,
+  "fim": 5.64
+ },
+ {
+  "texto": "SW",
+  "inicio": 5.64,
+  "fim": 6.04
+ },
+ {
+  "texto": "Telecom,",
+  "inicio": 6.04,
+  "fim": 6.74
+ },
+ {
+  "texto": "isso",
+  "inicio": 6.88,
+  "fim": 7.16
+ },
+ {
+  "texto": "não",
+  "inicio": 7.16,
+  "fim": 7.48
+ },
+ {
+  "texto": "acontece.",
+  "inicio": 7.48,
+  "fim": 7.94
+ },
+ {
+  "texto": "É",
+  "inicio": 8.34,
+  "fim": 8.68
+ },
+ {
+  "texto": "fibra",
+  "inicio": 8.68,
+  "fim": 9.12
+ },
+ {
+  "texto": "óptica",
+  "inicio": 9.12,
+  "fim": 9.52
+ },
+ {
+  "texto": "que",
+  "inicio": 9.52,
+  "fim": 9.74
+ },
+ {
+  "texto": "não",
+  "inicio": 9.74,
+  "fim": 10.02
+ },
+ {
+  "texto": "para",
+  "inicio": 10.02,
+  "fim": 10.34
+ },
+ {
+  "texto": "no",
+  "inicio": 10.34,
+  "fim": 10.58
+ },
+ {
+  "texto": "jogo,",
+  "inicio": 10.58,
+  "fim": 10.9
+ },
+ {
+  "texto": "não",
+  "inicio": 11.06,
+  "fim": 11.46
+ },
+ {
+  "texto": "para",
+  "inicio": 11.46,
+  "fim": 11.82
+ },
+ {
+  "texto": "na",
+  "inicio": 11.82,
+  "fim": 12.04
+ },
+ {
+  "texto": "série,",
+  "inicio": 12.04,
+  "fim": 12.4
+ },
+ {
+  "texto": "não",
+  "inicio": 12.54,
+  "fim": 12.96
+ },
+ {
+  "texto": "para",
+  "inicio": 12.96,
+  "fim": 13.38
+ },
+ {
+  "texto": "no",
+  "inicio": 13.38,
+  "fim": 13.62
+ },
+ {
+  "texto": "vídeo.",
+  "inicio": 13.62,
+  "fim": 13.96
+ },
+ {
+  "texto": "Ultra",
+  "inicio": 14.2,
+  "fim": 14.7
+ },
+ {
+  "texto": "rápida",
+  "inicio": 14.7,
+  "fim": 15.38
+ },
+ {
+  "texto": "e",
+  "inicio": 15.38,
+  "fim": 15.62
+ },
+ {
+  "texto": "sem",
+  "inicio": 15.62,
+  "fim": 15.92
+ },
+ {
+  "texto": "pegadinha",
+  "inicio": 15.92,
+  "fim": 16.5
+ },
+ {
+  "texto": "no",
+  "inicio": 16.5,
+  "fim": 16.62
+ },
+ {
+  "texto": "contrato.",
+  "inicio": 16.62,
+  "fim": 17.2
+ },
+ {
+  "texto": "Em",
+  "inicio": 17.28,
+  "fim": 17.58
+ },
+ {
+  "texto": "Salto",
+  "inicio": 17.58,
+  "fim": 18.1
+ },
+ {
+  "texto": "e",
+  "inicio": 18.1,
+  "fim": 18.18
+ },
+ {
+  "texto": "Itu,",
+  "inicio": 18.18,
+  "fim": 18.34
+ },
+ {
+  "texto": "desde",
+  "inicio": 18.56,
+  "fim": 18.98
+ },
+ {
+  "texto": "2003.",
+  "inicio": 18.98,
+  "fim": 19.64
+ },
+ {
+  "texto": "E",
+  "inicio": 19.64,
+  "fim": 20.74
+ },
+ {
+  "texto": "o",
+  "inicio": 20.74,
+  "fim": 20.84
+ },
+ {
+  "texto": "combo",
+  "inicio": 20.84,
+  "fim": 21.08
+ },
+ {
+  "texto": "mais",
+  "inicio": 21.08,
+  "fim": 21.44
+ },
+ {
+  "texto": "pedido",
+  "inicio": 21.44,
+  "fim": 22.06
+ },
+ {
+  "texto": "tem",
+  "inicio": 22.06,
+  "fim": 22.22
+ },
+ {
+  "texto": "350",
+  "inicio": 22.22,
+  "fim": 22.82
+ },
+ {
+  "texto": "mega,",
+  "inicio": 22.82,
+  "fim": 23.64
+ },
+ {
+  "texto": "com",
+  "inicio": 23.84,
+  "fim": 24.02
+ },
+ {
+  "texto": "Telecine",
+  "inicio": 24.02,
+  "fim": 24.82
+ },
+ {
+  "texto": "e",
+  "inicio": 24.82,
+  "fim": 24.94
+ },
+ {
+  "texto": "Universal",
+  "inicio": 24.94,
+  "fim": 25.28
+ },
+ {
+  "texto": "Plus,",
+  "inicio": 25.28,
+  "fim": 25.78
+ },
+ {
+  "texto": "a",
+  "inicio": 26.0,
+  "fim": 26.2
+ },
+ {
+  "texto": "partir",
+  "inicio": 26.2,
+  "fim": 26.52
+ },
+ {
+  "texto": "de",
+  "inicio": 26.52,
+  "fim": 26.74
+ },
+ {
+  "texto": "R",
+  "inicio": 26.74,
+  "fim": 26.96
+ },
+ {
+  "texto": "$",
+  "inicio": 26.96,
+  "fim": 26.96
+ },
+ {
+  "texto": "119",
+  "inicio": 26.96,
+  "fim": 27.54
+ },
+ {
+  "texto": ",99",
+  "inicio": 27.54,
+  "fim": 28.4
+ },
+ {
+  "texto": "por",
+  "inicio": 28.4,
+  "fim": 29.72
+ },
+ {
+  "texto": "mês.",
+  "inicio": 29.72,
+  "fim": 29.98
+ },
+ {
+  "texto": "Toca",
+  "inicio": 30.26,
+  "fim": 30.84
+ },
+ {
+  "texto": "no",
+  "inicio": 30.84,
+  "fim": 30.92
+ },
+ {
+  "texto": "link",
+  "inicio": 30.92,
+  "fim": 31.16
+ },
+ {
+  "texto": "e",
+  "inicio": 31.16,
+  "fim": 31.5
+ },
+ {
+  "texto": "assina",
+  "inicio": 31.5,
+  "fim": 31.96
+ },
+ {
+  "texto": "já!",
+  "inicio": 31.96,
+  "fim": 32.2
+ },
+ {
+  "texto": "SW",
+  "inicio": 32.46,
+  "fim": 33.1
+ },
+ {
+  "texto": "Telecom,",
+  "inicio": 33.1,
+  "fim": 33.82
+ },
+ {
+  "texto": "a",
+  "inicio": 33.96,
+  "fim": 34.26
+ },
+ {
+  "texto": "internet",
+  "inicio": 34.26,
+  "fim": 34.62
+ },
+ {
+  "texto": "que",
+  "inicio": 34.62,
+  "fim": 35.1
+ },
+ {
+  "texto": "não",
+  "inicio": 35.1,
+  "fim": 35.42
+ },
+ {
+  "texto": "para!",
+  "inicio": 35.42,
+  "fim": 35.64
+ }
+]
