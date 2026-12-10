@@ -33,6 +33,8 @@ export const medirPreco = (pr: Props['preco']) => {
     ],
     0,
     PRECO_Y,
+    undefined,
+    800,
   );
   const cap = metricas(completo(PESADA)).cap;
   const topoNumero = linha.palavras[1].base - cap * linha.palavras[1].pal.tam;

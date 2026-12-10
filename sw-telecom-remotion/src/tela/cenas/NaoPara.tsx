@@ -46,6 +46,7 @@ export const NaoPara: React.FC<{r: number; pal: Paleta}> = ({r, pal}) => {
           cx={0}
           cy={A.y - 500}
           pal={pal}
+          maxLarg={740}
           linhas={[
             {p: [{t: 'que', f: dita('jogo', 3), tam: 100, cor: 'apoio'}], al: 'esq', dx: 20},
             {p: [{t: 'não', f: dita('jogo', 4), tam: 200}, {t: 'para', f: dita('jogo', 5), tam: 200, cor: 'destaque', ent: 'dir'}]},

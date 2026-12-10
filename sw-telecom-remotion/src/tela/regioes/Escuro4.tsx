@@ -27,16 +27,16 @@ const base = trilha([
   {f: 492, x: 0, y: -20, z: 1, ease: saiForte},
   {f: 497, z: 1.0, ease: linear},
   // "cento e dezenove": empurra para dentro do 119, girando
-  {f: 510, x: 30, y: -30, z: 1.12, rot: -1.6, ease: saiForte},
+  {f: 510, x: 30, y: -30, z: 1.08, rot: -1.6, ease: saiForte},
   // "reais": recua e vira para o outro lado quando o R$ chega
-  {f: 520, x: -15, y: -15, z: 1.0, rot: 1.2, ease: entraSai},
-  {f: 531, x: -25, y: -5, z: 1.02, rot: 1.4, ease: linear},
+  {f: 520, x: 0, y: -15, z: 1.0, rot: 1.2, ease: entraSai},
+  {f: 531, y: -5, z: 1.02, rot: 1.4, ease: linear},
   // "e noventa e nove"
-  {f: 541, x: 15, y: 15, z: 1.03, rot: -0.9, ease: saiForte},
-  {f: 553, x: 20, y: 25, z: 1.0, rot: -1.1, ease: linear},
+  {f: 541, y: 15, z: 1.03, rot: -0.9, ease: saiForte},
+  {f: 553, y: 25, z: 1.0, rot: -1.1, ease: linear},
   // "centavos", "por mês"
-  {f: 563, x: 0, y: 40, z: 1.03, rot: 0.6, ease: saiForte},
-  {f: 582, x: 0, y: 55, z: 1.04, rot: 0, ease: linear},
+  {f: 563, y: 40, z: 1.03, rot: 0.6, ease: saiForte},
+  {f: 582, y: 55, z: 1.03, rot: 0, ease: linear},
   // recua e desce: o traço vira botão embaixo do preço
   {f: 596, x: 0, y: 358, z: 0.79, ease: entraSai},
   {f: ABRE, z: 0.81, ease: linear},

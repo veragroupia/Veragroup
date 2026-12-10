@@ -40,7 +40,7 @@ export const Combo: React.FC<{r: number; pal: Paleta}> = ({r, pal}) => {
   return (
     <div style={{position: 'absolute', left: 0, top: 0, width: 0, height: 0, transform: `translate(${-120 * e}px, ${-800 * e}px) rotate(${-8 * e}deg)`, opacity: 1 - prog(r, 424, 430), filter: e > 0.03 ? `blur(${(16 * e).toFixed(1)}px)` : undefined}}>
       <Pilha r={r} cx={0} cy={-240} pal={pal} linhas={[{p: [{t: 'E', f: dita('combo', 0), tam: 140, cor: 'apoio'}, {t: 'o', f: dita('combo', 1), tam: 140, cor: 'apoio'}]}]} />
-      <Etiqueta r={r} f={dita('combo', 2)} cx={0} cy={0} texto={props.plano.nome} tam={118} fundo={pal.destaque} cor="#FFFFFF" rot={-3} />
+      <Etiqueta r={r} f={dita('combo', 2)} cx={0} cy={0} texto={props.plano.nome} tam={108} fundo={pal.destaque} cor="#FFFFFF" rot={-3} />
       {props.plano.mostrarSelo ? <Etiqueta r={r} f={dita('combo', 3)} cx={45} cy={180} texto={props.plano.selo} tam={104} fundo={pal.tinta} cor="#8CC63F" rot={2.5} /> : null}
       <Rabisco r={r} f={SETA_F} d={`${SETA.d} ${ponta()}`} x={SETA.x} y={SETA.y} cor={pal.tinta} esp={9} dur={10} />
     </div>

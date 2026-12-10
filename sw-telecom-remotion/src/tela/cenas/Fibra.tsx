@@ -217,8 +217,9 @@ export const FibraTexto: React.FC<{r: number; pal: Paleta}> = ({r, pal}) => {
     <Pilha
       r={r}
       cx={0}
-      cy={-480}
+      cy={-465}
       pal={pal}
+      maxLarg={780}
       linhas={[
         {p: [{t: 'É', f: dita('jogo', 0), tam: 130, cor: 'apoio'}, {t: 'fibra', f: dita('jogo', 1), tam: 270, cor: 'destaque', ent: 'zoom'}], al: 'esq'},
         {p: [{t: 'óptica', f: dita('jogo', 2), tam: 270, ent: 'dir'}], al: 'dir'},

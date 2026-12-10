@@ -116,6 +116,7 @@ export const Cidades: React.FC<{r: number; pal: Paleta}> = ({r, pal}) => {
         cx={R2.CIDADES.x}
         cy={R2.CIDADES.y - 450}
         pal={pal}
+        maxLarg={760}
         linhas={[
           {
             p: [

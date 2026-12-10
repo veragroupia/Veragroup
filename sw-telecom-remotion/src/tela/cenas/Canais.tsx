@@ -71,7 +71,7 @@ export const Canais: React.FC<{r: number; pal: Paleta}> = ({r, pal}) => {
         const R = Math.max(R3.RAIO_ORBITA, Rtv + 90);
         return (
           <div key={txt} style={{opacity: 1 - prog(abre, 0.4, 0.8)}}>
-            <Pilula r={r} f={p.f} cx={o.x + R * Math.cos(a)} cy={o.y + R * Math.sin(a)} texto={txt} tam={i === 2 ? 50 : 64} pal={pal} cheia={i < 2} />
+            <Pilula r={r} f={p.f} cx={o.x + R * Math.cos(a)} cy={o.y + R * Math.sin(a)} texto={txt} tam={i === 2 ? 50 : 58} pal={pal} cheia={i < 2} />
           </div>
         );
       })}

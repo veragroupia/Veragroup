@@ -49,7 +49,10 @@ const base = trilha([
   {f: 90, x: 0, y: -150, z: 1.0, ease: saiForte},
   {f: 96, x: 30, y: -140, z: 1.03, ease: linear},
   {f: 108, x: 0, y: R2.ANEL.y - 80, z: 1.0, ease: entraSai},
-  {f: 196, z: 1.07, ease: linear},
+  // o selo vira moeda: a câmera balança para um lado e para o outro a cada troca
+  {f: 150, x: -25, z: 1.04, rot: -1.6, ease: entraSai},
+  {f: 186, x: 25, z: 1.06, rot: 1.6, ease: entraSai},
+  {f: 196, x: 0, z: 1.07, rot: 0, ease: linear},
   {f: 201, z: 1.0, ease: entraSai},
   {f: 212, x: R2.ULTRA.x, y: R2.ULTRA.y, ease: entraSai},
   {f: 226, x: R2.ULTRA.x + 130, ease: linear},

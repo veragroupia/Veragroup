@@ -44,9 +44,10 @@ export const Ultra: React.FC<{r: number; pal: Paleta}> = ({r, pal}) => {
       ) : null}
       <Pilha
         r={r}
-        cx={U.x}
+        cx={U.x + 65}
         cy={U.y - 20}
         pal={pal}
+        maxLarg={720}
         linhas={[
           {p: [{t: 'Ultra', f: dita('ultra', 0), tam: 290, ent: 'dir'}], al: 'esq'},
           {p: [{t: 'rápida', f: dita('ultra', 1), tam: 290, cor: 'destaque', ent: 'dir', inclina: 10}], al: 'dir'},
