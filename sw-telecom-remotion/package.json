@@ -7,7 +7,7 @@
     "studio": "remotion studio",
     "render": "remotion render SwTelecomReels out/sw-telecom-reels.mp4 --codec h264 --crf 18",
     "render:b": "remotion render SwTelecomGanchoB out/gancho-b.mp4 --codec h264 --crf 18",
-    "capa": "remotion still Capa out/capa.jpg --image-format jpeg --jpeg-quality 92",
+    "capa": "remotion still SwTelecomReels out/capa.jpg --frame=674 --image-format jpeg --jpeg-quality 92",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {

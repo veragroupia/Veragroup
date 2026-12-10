@@ -1,18 +1,10 @@
 import React from 'react';
-import {Composition, Freeze, Still} from 'remotion';
+import {Composition} from 'remotion';
 import {Anuncio} from './Anuncio';
 import {esquema, padrao, type Props} from './schema';
 import {T, totalDe} from './lib/tempo';
-import {ancora} from './lib/tempo';
 
 const metadados = ({props}: {props: Props}) => ({durationInFrames: totalDe(props.variante)});
-
-/** Capa: o quadro do preço, já assentado. */
-const Capa: React.FC<Props> = (props) => (
-  <Freeze frame={T.ganchoA.duracao + ancora('preco') + 40}>
-    <Anuncio {...props} variante="A" semAudio />
-  </Freeze>
-);
 
 export const RemotionRoot: React.FC = () => (
   <>
@@ -38,6 +30,5 @@ export const RemotionRoot: React.FC = () => (
       defaultProps={{...padrao, variante: 'B' as const}}
       calculateMetadata={metadados}
     />
-    <Still id="Capa" component={Capa} width={1080} height={1920} schema={esquema} defaultProps={{...padrao}} />
   </>
 );
