@@ -43,7 +43,13 @@ export const largura = (texto: string, t: Tipo | undefined, tam: number): number
       Object.assign(sonda.style, {position: 'absolute', left: '-99999px', top: '0', visibility: 'hidden'});
       document.body.appendChild(sonda);
     }
-    Object.assign(sonda.style, css(c, 200));
+    sonda.style.fontFamily = `${c.familia}, sans-serif`;
+    sonda.style.fontWeight = String(c.peso);
+    sonda.style.fontStretch = `${c.wdth}%`;
+    sonda.style.letterSpacing = `${c.esp}em`;
+    sonda.style.fontSize = '200px';
+    sonda.style.lineHeight = '1';
+    sonda.style.whiteSpace = 'pre';
     sonda.textContent = texto;
     // o espaçamento também é somado depois da última letra: descontamos
     w = (sonda.getBoundingClientRect().width - c.esp * 200) / 200;
