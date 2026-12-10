@@ -1,6 +1,6 @@
 import React from 'react';
 import {Composition} from 'remotion';
-import {Anuncio} from './Anuncio';
+import {Anuncio} from './tela/Anuncio';
 import {esquema, padrao, type Props} from './schema';
 import {T, totalDe} from './lib/tempo';
 
