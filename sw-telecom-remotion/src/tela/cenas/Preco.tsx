@@ -1,64 +1,79 @@
 import React from 'react';
-import {AbsoluteFill} from 'remotion';
 import {ancora, pal as dita, useAnuncio} from '../../lib/tempo';
 import {css, completo, metricas} from '../../lib/medir';
 import {prog} from '../../lib/util';
+import type {Props} from '../../schema';
 import {Pilha, PESADA, medirPilha, Palavra} from '../tipo';
-import {Bolhas, Onda, RABISCOS, Rabisco, fora} from '../elementos';
-import type {CenaProps} from './tipos';
-import {saida} from '../transicoes';
+import {Onda} from '../elementos';
+import type {Paleta} from '../paleta';
 
-/** O preço: bate na sílaba "cen-", fica mais de 2,5 s na tela, com as letras miúdas legíveis. */
-export const SAI = saida('preco', 579);
-export const Preco: React.FC<CenaProps> = ({r, pal}) => {
-  const {props} = useAnuncio();
+/**
+ * O preço, dentro da TV que engoliu a tela: o 119 bate na sílaba "cen-", o R$ no "reais" e o
+ * ",99" no "noventa"; o preço inteiro fica na tela até o clique (mais de 3 s). As letras miúdas entram junto e não saem mais.
+ * Mundo da região 4: o número fica em (0, -20).
+ */
+export const PRECO_Y = -20;
+/** o cabeçalho com o nome do plano sai quando a chamada começa */
+export const CABECALHO_SAI = 584;
+
+/** linha do preço: "R$" e ",99*" sobrescritos, o inteiro gigante */
+export const medirPreco = (pr: Props['preco']) => {
   const a = ancora('preco');
-  const t = r - a;
-  const u = fora(r, SAI);
-  const pr = props.preco;
-  // linha do preço: "R$" e ",99*" sobrescritos, o inteiro gigante
   const linha = medirPilha(
     [
       {
         p: [
-          {t: pr.moeda, f: a, tam: 96, cor: 'apoio', ent: 'zoom'},
+          // cada pedaço bate na palavra que o diz: "cento e dezenove", "reais", "e noventa e nove"
+          {t: pr.moeda, f: dita('preco', 6), tam: 96, cor: 'apoio', ent: 'zoom'},
           {t: pr.inteiro, f: a, tam: 330, ent: 'zoom'},
-          {t: pr.centavos + '*', f: a + 4, tam: 140, cor: 'destaque', ent: 'zoom'},
+          {t: pr.centavos + '*', f: dita('preco', 8), tam: 140, cor: 'destaque', ent: 'zoom'},
         ],
         esp: 0.3,
       },
     ],
-    500,
-    760,
+    0,
+    PRECO_Y,
   );
-  // sobrescritos: alinha o topo de "R$" e ",99" ao topo do número
   const cap = metricas(completo(PESADA)).cap;
   const topoNumero = linha.palavras[1].base - cap * linha.palavras[1].pal.tam;
   const ajustados = linha.palavras.map((m, i) => (i === 1 ? m : {...m, base: topoNumero + cap * m.pal.tam, x: m.x + (i === 0 ? -6 : -4) * linha.fator}));
+  return {palavras: ajustados, numero: ajustados[1]};
+};
+
+/** o traço verde embaixo do número (é ele que depois vira o botão) */
+export const sublinhado = (pr: Props['preco']) => {
+  const N = medirPreco(pr).numero;
+  return {x: N.x + N.w * 0.02, w: N.w * 0.96, y: N.base + 34};
+};
+
+export const Preco: React.FC<{r: number; pal: Paleta}> = ({r, pal}) => {
+  const {props} = useAnuncio();
+  if (r < 470 || r > 645) return null;
+  const a = ancora('preco');
+  const pr = props.preco;
+  const {palavras} = medirPreco(pr);
   const ti = completo({familia: 'Inter', peso: 500});
-  const N = ajustados[1];
   return (
-    <AbsoluteFill>
-      <Bolhas f={r} cor={pal.bolha} op={0.22 + 0.25 * Math.exp(-Math.max(0, t) / 8) * (t >= 0 ? 1 : 0)} entra={a - 6} itens={[{x: 500, y: 820, r: 560}]} />
+    <>
       <Pilha
         r={r}
-        cy={290}
+        cx={0}
+        cy={-490}
         pal={pal}
-        sai={SAI}
+        sai={CABECALHO_SAI}
         linhas={[{p: [{t: `${props.plano.nome} · ${props.plano.velocidade} ${props.plano.unidade.toLowerCase()}`, f: 479, tam: 50, cor: 'apoio', tipo: {...PESADA, peso: 600, esp: 0.01}}]}]}
       />
-      <Pilha r={r} cy={470} pal={pal} sai={SAI} linhas={[{p: pr.prefixo.split(' ').map((w, k) => ({t: w, f: dita('preco', k), tam: 120}))}]} />
-      {ajustados.map((m, i) => (
-        <Palavra key={i} m={m} r={r} pal={pal} sai={SAI} atraso={i} />
+      <Pilha r={r} cx={0} cy={-310} pal={pal} linhas={[{p: pr.prefixo.split(' ').map((w, k) => ({t: w, f: dita('preco', k), tam: 120}))}]} />
+      {palavras.map((m, i) => (
+        <Palavra key={i} m={m} r={r} pal={pal} />
       ))}
-      <Onda x={500} y={710} t={t} cor={pal.destaque} R={460} />
-      <Rabisco r={r} f={dita('preco', 6)} d={RABISCOS.sublinha(N.w * 0.96)} x={N.x + N.w * 0.02} y={N.base + 22} cor={pal.destaque} esp={12} dur={10} sai={SAI} />
+      <Onda x={0} y={PRECO_Y - 50} t={r - a} cor={pal.destaque} R={460} />
       <Pilha
         r={r}
-        cy={985}
+        cx={0}
+        cy={205}
         pal={pal}
-        sai={SAI}
-        linhas={[{p: pr.periodo.split(' ').map((w, k) => ({t: w, f: dita('preco', 11 + k), tam: 130, cor: k ? 'destaque' : 'tinta', ent: 'dir' as const}))}]}
+        linhas={[{p: pr.periodo.split(' ').map((w, k) => ({t: w, f: dita('preco', 12 + k), tam: 130, cor: k ? 'destaque' : 'tinta', ent: 'dir' as const}))}]}
       />
       <div
         style={{
@@ -66,16 +81,16 @@ export const Preco: React.FC<CenaProps> = ({r, pal}) => {
           whiteSpace: 'normal',
           lineHeight: 1.3,
           position: 'absolute',
-          left: 110,
+          left: -390,
           width: 780,
-          top: 1110,
+          top: 330,
           textAlign: 'center',
           color: pal.apoio,
-          opacity: prog(r, 484, 490) * (1 - u),
+          opacity: prog(r, 484, 490),
         }}
       >
         {props.letrasMiudas}
       </div>
-    </AbsoluteFill>
+    </>
   );
 };

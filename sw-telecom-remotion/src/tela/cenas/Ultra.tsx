@@ -1,43 +1,57 @@
 import React from 'react';
-import {AbsoluteFill} from 'remotion';
 import {pal as dita} from '../../lib/tempo';
 import {acaso, prog} from '../../lib/util';
 import {Pilha} from '../tipo';
-import {fora} from '../elementos';
-import type {CenaProps} from './tipos';
-import {saida} from '../transicoes';
+import type {Paleta} from '../paleta';
+import {R2} from '../regioes/geo';
 
-/** "Ultra rápida": a tela vira um túnel de riscos de velocidade; "rápida" entra inclinada. */
-export const SAI = saida('ultra', 226);
-export const Ultra: React.FC<CenaProps> = ({r, pal}) => {
-  const u = fora(r, SAI);
-  const riscos = Array.from({length: 16}, (_, i) => {
-    const y = 120 + acaso(i * 3.1) * 1320;
-    const v = 70 + 60 * acaso(i * 7.7);
-    const comp = 220 + 380 * acaso(i * 1.3);
-    const x = 1100 - ((r - 204) * v + acaso(i * 9.1) * 1400) % 1700;
-    return {y, x, comp, esp: 3 + 7 * acaso(i * 4.4), verde: i % 3 !== 0};
+/**
+ * "Ultra rápida": a fibra desenrolada passa voando e puxa a câmera; em volta, riscos de
+ * velocidade correm para trás. "rápida" entra inclinada.
+ */
+const U = R2.ULTRA;
+
+export const Ultra: React.FC<{r: number; pal: Paleta}> = ({r, pal}) => {
+  if (r < 196 || r > 246) return null;
+  const op = prog(r, 201, 206) * (1 - prog(r, 228, 238));
+  const riscos = Array.from({length: 22}, (_, i) => {
+    const y = U.y - 640 + acaso(i * 3.1) * 1420;
+    const v = 70 + 80 * acaso(i * 7.7);
+    const comp = 220 + 480 * acaso(i * 1.3);
+    const x = U.x + 1300 - ((r * v + acaso(i * 9.1) * 3000) % 3000);
+    return {y, x, comp, esp: 3 + 8 * acaso(i * 4.4), verde: i % 3 !== 0};
   });
   return (
-    <AbsoluteFill>
-      <AbsoluteFill style={{opacity: prog(r, 204, 207) * (1 - u), filter: 'url(#mbx-8)'}}>
-        {riscos.map((k, i) => (
-          <div
-            key={i}
-            style={{position: 'absolute', left: k.x, top: k.y, width: k.comp, height: k.esp, borderRadius: k.esp, background: k.verde ? pal.destaque : pal.tinta, opacity: k.verde ? 0.55 : 0.18}}
-          />
-        ))}
-      </AbsoluteFill>
+    <>
+      {op > 0 ? (
+        <div style={{position: 'absolute', left: 0, top: 0, width: 0, height: 0, opacity: op}}>
+          {riscos.map((k, i) => (
+            <div
+              key={i}
+              style={{
+                position: 'absolute',
+                left: k.x,
+                top: k.y,
+                width: k.comp,
+                height: k.esp,
+                borderRadius: k.esp,
+                background: k.verde ? `linear-gradient(to right, ${pal.destaque}00, ${pal.destaque})` : `linear-gradient(to right, #FFFFFF00, #FFFFFF55)`,
+                opacity: k.verde ? 0.7 : 1,
+              }}
+            />
+          ))}
+        </div>
+      ) : null}
       <Pilha
         r={r}
-        cy={760}
+        cx={U.x}
+        cy={U.y - 20}
         pal={pal}
-        sai={SAI}
         linhas={[
           {p: [{t: 'Ultra', f: dita('ultra', 0), tam: 290, ent: 'dir'}], al: 'esq'},
           {p: [{t: 'rápida', f: dita('ultra', 1), tam: 290, cor: 'destaque', ent: 'dir', inclina: 10}], al: 'dir'},
         ]}
       />
-    </AbsoluteFill>
+    </>
   );
 };

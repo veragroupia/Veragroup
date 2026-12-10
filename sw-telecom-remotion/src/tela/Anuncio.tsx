@@ -5,51 +5,31 @@ import type {Props} from '../schema';
 import {Contexto, t0De} from '../lib/tempo';
 import {PortaoDeFontes} from '../lib/fontes';
 import {Guias} from '../componentes/Guias';
-import {roteiro} from './roteiro';
-import {PALETAS} from './paleta';
 import {FiltrosMovimento} from './tipo';
-import {camadasEm} from './transicoes';
-import {ALTURA, ESCALA, LARGURA, SOBE, TH, TW} from './quadro';
+import {Camada} from './Camada';
+import {ativasEm, corrente} from './corrente';
+import {ALTURA, LARGURA} from './quadro';
 
 /**
- * O anúncio em tela cheia: cenas curtas que se alternam (claro, escuro, verde),
- * ligadas por chicotes para cima, para baixo e para os lados, com o quadro sempre em movimento.
+ * O anúncio em tela cheia, sem troca de tela: uma câmera que anda por mundos contínuos,
+ * e cada mundo nasce de dentro de um elemento do anterior (ver corrente.ts).
  */
 export const Anuncio: React.FC<Props & {semAudio?: boolean}> = ({semAudio, ...props}) => {
   const frame = useCurrentFrame();
   const v = props.variante;
   const t0 = t0De(v);
-  const cenas = useMemo(() => roteiro(v), [v]);
-  const camadas = camadasEm(cenas, frame);
+  const regioes = useMemo(() => corrente(v, props), [v, props]);
+  const r = frame - t0;
+  const ativas = ativasEm(regioes, r);
   return (
     <AbsoluteFill style={{background: '#000', overflow: 'hidden'}}>
       {semAudio ? null : <Audio src={staticFile(`audio/master-${v.toLowerCase()}.wav`)} />}
       <Contexto.Provider value={{variante: v, t0, props}}>
         <PortaoDeFontes>
           <FiltrosMovimento />
-          {camadas.map((cm) => {
-            const pal = PALETAS[cm.c.fundo];
-            return (
-              <AbsoluteFill key={cm.c.id} style={{transform: cm.tf, filter: cm.filtro, opacity: cm.op}}>
-                {/* o fundo passa um pouco das bordas para a deriva não mostrar o vazio */}
-                <div style={{position: 'absolute', inset: -90, background: pal.fundo}} />
-                <div
-                  style={{
-                    position: 'absolute',
-                    left: (LARGURA - TW) / 2,
-                    top: (ALTURA - TH) / 2 - SOBE * ESCALA,
-                    width: TW,
-                    height: TH,
-                    transform: `scale(${ESCALA})`,
-                  }}
-                >
-                  <AbsoluteFill style={{transform: cm.tfConteudo, filter: cm.filtroConteudo}}>
-                    <cm.c.C r={frame - cm.c.base} pal={pal} />
-                  </AbsoluteFill>
-                </div>
-              </AbsoluteFill>
-            );
-          })}
+          {ativas.map((a) => (
+            <Camada key={a.reg.id} reg={a.reg} r={r} recorte={a.recorte} desvio={a.desvio} />
+          ))}
           {/* granulação leve, só textura */}
           <Img
             src={staticFile(`sala/grao-${Math.floor(frame) % 8}.png`)}

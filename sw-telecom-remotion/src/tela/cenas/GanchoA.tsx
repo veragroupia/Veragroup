@@ -111,7 +111,8 @@ export const GanchoA: React.FC<CenaProps> = ({r, pal}) => {
           {p: [{t: 'né?', f: G.ne, tam: 330, cor: 'destaque', ent: 'zoom'}]},
         ]}
       />
-      <Girando f={G.corte} cx={TW / 2} cy={1180} cor={pal.apoio} op={0.5 * prog(r, G.corte, G.corte + 4)} />
+      {/* a partir de 10 quadros do fim o anel do portal (regioes/Gancho) toma o lugar */}
+      {r < G.duracao - 10 ? <Girando f={G.corte} cx={TW / 2} cy={1180} cor={pal.apoio} op={0.5 * prog(r, G.corte, G.corte + 4)} /> : null}
     </AbsoluteFill>
   );
 };

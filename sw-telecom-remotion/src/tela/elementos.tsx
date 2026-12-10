@@ -6,6 +6,14 @@ import {entraForte, limitar, mola, prog, saiForte} from '../lib/util';
 import {borrao, MEDIA, PESADA} from './tipo';
 import type {Paleta} from './paleta';
 
+/**
+ * Caixa de desenho antiga (1000 x 1560, centro em 500, 780) posta no mundo com o centro em (x, y):
+ * cenas compostas no quadro fixo entram no mundo sem mudar nenhuma coordenada.
+ */
+export const Em: React.FC<{x: number; y: number; children: React.ReactNode}> = ({x, y, children}) => (
+  <div style={{position: 'absolute', left: x - 500, top: y - 780, width: 1000, height: 1560}}>{children}</div>
+);
+
 /** Quadros desde a entrada (já com o avanço de 2 quadros sobre o som). */
 export const desde = (r: number, f: number) => r - (f - AVANCO);
 /** Saída padrão de 6 quadros: 0 em cena, 1 fora. */
