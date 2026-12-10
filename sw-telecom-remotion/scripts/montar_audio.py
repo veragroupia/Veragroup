@@ -670,6 +670,7 @@ def main():
     em(cue["canais"], est(pop(660), -0.4), 0.42)
     em(pal("canais", 3), est(pop(784), 0.4), 0.42)
     antes(cue["preco"], subida(min(1.3, (cue["preco"] - cue["canais"]) / FPS - 0.05), 200, 11000), 0.42)
+    antes(480, whoosh(0.32, -1, 5000), 0.36)  # chicote da câmera até o preço (470–479)
     em(cue["preco"], impacto(1.15, 0.36), 1.0)
     em(cue["preco"], whoosh(0.5, 1, 9000), 0.3)
     em(pal("preco", 12), est(tique(2000, 0.6)), 0.3)  # "por"

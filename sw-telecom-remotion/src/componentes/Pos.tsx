@@ -15,7 +15,7 @@ export const Pos: React.FC<{rel: number; frame: number}> = ({rel, frame}) => {
     {a: TROCAS[0][0] - 1, b: TROCAS[0][1] + 6, forca: 0.22, semente: 2},
     {a: TROCAS[5][0] - 1, b: TROCAS[5][1] + 6, forca: 0.28, semente: 7},
     {a: CLARAO[0], b: CORTE_FINAL + 8, forca: 0.25, semente: 13},
-    {a: -2, b: 10, forca: 0.3, semente: 1},
+    {a: -2, b: 10, forca: 0.2, semente: 1},
   ];
   const ativo = vaz.find((v) => rel >= v.a && rel <= v.b);
   const claro = rel >= CORTE_FINAL + 6;

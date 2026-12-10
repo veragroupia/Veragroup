@@ -53,8 +53,8 @@ export const GanchoB: React.FC = () => {
         </AbsoluteFill>
       </AbsoluteFill>
       <AbsoluteFill style={{background: `rgba(255,255,255,${piscar})`}} />
-      <Spinner f={f} cx={540} cy={Y_SPINNER} opacidade={prog(f, G.cai + 11, G.cai + 15)} abre={G.duracao - 8} />
-      <Carregando f={f} y={Y_SPINNER + 100} opacidade={prog(f, G.cai + 13, G.cai + 17) * (1 - prog(f, G.duracao - 10, G.duracao - 5))} />
+      <Spinner f={f} cx={540} cy={Y_SPINNER} opacidade={prog(f, G.cai + 18, G.cai + 22)} abre={G.duracao - 8} />
+      <Carregando f={f} y={Y_SPINNER + 100} opacidade={prog(f, G.cai + 20, G.cai + 24) * (1 - prog(f, G.duracao - 10, G.duracao - 5))} />
     </AbsoluteFill>
   );
 };
