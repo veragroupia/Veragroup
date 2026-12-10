@@ -10,13 +10,13 @@ Esta versão segue o estilo do vídeo enviado em 10 de dezembro (cerca de 50 s, 
 
 | O que o vídeo faz | Como entrou no anúncio |
 |---|---|
-| O motion passa numa tela de notebook filmada de lado, num quarto escuro, com luz de persiana na parede e teclado desfocado à frente. Câmera na mão. | A tela em perspectiva, a persiana, o teclado e a câmera na mão são desenhados em código (`src/tela/Sala.tsx`, `scripts/sala.py`). Não há filmagem de terceiros. |
-| Cortes secos entre ângulos diferentes da mesma tela, com a lente procurando o foco logo depois. | 12 planos com corte seco e 4 quadros de foco voltando (`src/tela/camera.ts`). |
+| O motion passa numa tela de notebook filmada de lado, num quarto escuro. | **Não usado**, a pedido: o anúncio é em tela cheia para o Reels. Ficou só uma granulação leve como textura. |
+| O quadro não para: a imagem corre para cima, para baixo e para os lados entre uma tela e outra, com rastro. | Chicotes (whip pan) de 7 quadros entre as cenas, com desfoque de movimento direcional e um pequeno assentamento no fim; dentro da cena, deriva lenta (empurra, sobe, desce, gira de leve). `src/tela/transicoes.ts`. |
 | O fundo da tela troca entre claro e escuro a cada 1 ou 2 s, com manchas de cor desfocadas. | 16 cenas alternando claro, escuro e verde da marca, cada uma com um ou dois segundos (`src/tela/roteiro.ts`). Manchas verdes no lugar das vermelhas. |
 | Grotesca pesada em caixa alta e baixa, tamanhos misturados, palavra entrando com desfoque. | Archivo 800 apertada, palavra a palavra no tempo da narração, com desfoque de movimento direcional. |
 | Ano rolando com desfoque até parar. | "Desde 2003": os anos rolam e travam em 2003. |
 | Ícone em círculo que troca, anel orbital, etiquetas de marca-texto empilhadas, setas e círculos à mão, cursor clicando. | "Não para" com jogo, série e vídeo trocando no círculo; Telecine e Universal+ na órbita; "Combo Up Cinema" e "O mais pedido!" como etiquetas; seta à mão; cursor clicando em "Assinar já!". |
-| Transição de zoom com desfoque entre telas. | Quando a cena troca sem trocar o ângulo, a tela dá um "puxão" de zoom com desfoque. |
+| Transição de zoom com desfoque entre telas. | Em duas trocas (de "Desde 2003" para o combo e do preço para o "Toca no link") a cena voa na direção da câmera e a próxima vem do fundo. |
 
 ## Remotion: showcase e galeria de prompts
 

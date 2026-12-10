@@ -4,12 +4,12 @@
 |---|---|
 | `out/sw-telecom-reels.mp4` | Versão principal, gancho "travamento falso". 1080x1920, 30 fps, H.264 CRF 18, AAC. |
 | `out/gancho-b.mp4` | Mesma peça com os primeiros 3 s trocados por "Salto e Itu: sua internet cai?". |
-| `out/capa.jpg` | Capa: quadro do preço (Combo Up Cinema, R$ 119,99). |
+| `out/capa.jpg` | Capa: quadro do preço (Combo Up Cinema, R$ 119,99, por mês, letras miúdas). |
 | `REFERENCIAS.md` | Referências pesquisadas e o que foi aproveitado de cada uma. |
 
 ## Conferência dos fatos
 
-Página https://swtelecom.com.br/internet-residencial/ lida em 9 e de novo em 10 de dezembro de 2026, antes do render final:
+Página https://swtelecom.com.br/internet-residencial/ lida em 9 e duas vezes em 10 de dezembro de 2026, a última antes do render desta versão:
 
 - Combo Up Cinema: "A partir de R$ 119,99* mensais", "*no pacote com 350MB de internet – Consulte disponibilidade". Confere.
 - Inclui 26 canais no App Watch, Telecine e Universal+. Confere.
@@ -18,7 +18,7 @@ Página https://swtelecom.com.br/internet-residencial/ lida em 9 e de novo em 10
 
 ## Esta versão
 
-Refeita no estilo do vídeo de referência enviado: motion graphics passando numa tela filmada de lado num quarto escuro, com cortes secos entre ângulos e telas que trocam a cada 1 ou 2 s, alternando fundo claro, escuro e verde. Narração, trilha, efeitos e `timing.json` são os mesmos da versão anterior; só a imagem mudou. Detalhes do que veio da referência em `REFERENCIAS.md`.
+Refeita no estilo de movimento do vídeo de referência enviado, em tela cheia para o Reels (sem a tela em perspectiva): telas que trocam a cada 1 ou 2 s, alternando fundo claro, escuro e verde, ligadas por chicotes para cima, para baixo e para os lados com desfoque de movimento, zooms atravessando a cena e o quadro sempre em movimento. Narração, trilha, efeitos e `timing.json` são os mesmos da versão anterior; só a imagem mudou. Detalhes do que veio da referência em `REFERENCIAS.md`.
 
 ## O que diferiu do pedido
 
@@ -28,11 +28,11 @@ Refeita no estilo do vídeo de referência enviado: motion graphics passando num
 4. **Gancho B tem uma fala nova** ("Salto e Itu: sua internet cai?"), gerada no ElevenLabs com voz feminina. Custou 80 créditos.
 5. **Trilha e efeitos sonoros sintetizados em código** (`scripts/montar_audio.py`), sem biblioteca de áudio externa: sem risco de direitos, mas não é uma trilha de produtora. Master em −14 LUFS.
 6. **Áudio não foi ouvido por ouvido humano.** Foi checado por medição (LUFS, picos) e transcrição automática. Vale ouvir antes de subir.
-7. **Quarto, tela e teclado são desenhados em código**, não filmados. Não há imagem de terceiros. A moldura da tela e o teclado passam pelas faixas de segurança do Reels; nenhum texto, preço, botão ou logo passa (conferido quadro a quadro com as guias).
+7. **Faixas de segurança do Reels**: só fundo e manchas de cor passam por elas. Nenhum texto, preço, botão ou logo passa (conferido com as guias, inclusive no ponto máximo do movimento de câmera). Durante os chicotes, que duram 7 quadros, o conteúdo atravessa as faixas de propósito.
 8. **Textos na tela além da narração**: "Cobrança fixa" e "Sem pegadinha" no cartão do contrato (frases autorizadas), "Combo Up Cinema · 350 mega" sobre o preço, "26 canais no App Watch" (fato da página), "Itu e Salto" no fim e "swtelecom.com.br" sob o botão.
 9. **Último segundo**: a última imagem fica 1 s na tela, mas o botão continua pulsando de leve.
-10. **A versão anterior foi substituída**, como pedido: saíram o feixe de luz contínuo e o corte do spinner para o feixe. O "travamento falso" do gancho continua, agora congelando o que passa na tela (a câmera continua se mexendo).
-11. **Render por software.** O travamento (rasgos e separação RGB) usa HTML-in-canvas e roda com `--gl=swangle`, sem GPU.
+10. **A versão anterior foi substituída**, como pedido: saíram o feixe de luz contínuo e a tela filmada em perspectiva. O "travamento falso" do gancho continua: a imagem congela e engasga, mas o quadro segue derivando, e o corte para "Travou, né?" continua seco.
+11. **Render por software.** O travamento (rasgos e separação RGB) usa HTML-in-canvas e roda com `--gl=swangle`, sem GPU. O desfoque de movimento dos chicotes é feito com filtros SVG direcionais.
 12. **Licença do Remotion**: uso comercial por empresa com mais de 3 pessoas exige a Company License (remotion.pro).
 
 ## Como renderizar de novo
