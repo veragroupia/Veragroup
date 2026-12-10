@@ -116,10 +116,10 @@ export const Ambiente: React.FC<{tipo: Regiao['ambiente']; cam: Cam; pal: Paleta
  * e os elementos presos à tela. `recorte` é o círculo (unidades de desenho) por onde ela
  * aparece de dentro da anterior; `desvio` empurra a região inteira para o centro do círculo.
  */
-export const Camada: React.FC<{reg: Regiao; r: number; recorte?: {x: number; y: number; R: number}; desvio?: {x: number; y: number}}> = ({reg, r, recorte, desvio}) => {
+export const Camada: React.FC<{reg: Regiao; r: number; vel?: number; recorte?: {x: number; y: number; R: number}; desvio?: {x: number; y: number}}> = ({reg, r, vel = 1, recorte, desvio}) => {
   const pal = PALETAS[reg.fundo];
   const cam = reg.cam(r);
-  const filtro = borraoCam(reg.cam, r);
+  const filtro = borraoCam(reg.cam, r, vel);
   const clip = recorte ? `circle(${(recorte.R * ESCALA).toFixed(1)}px at ${(recorte.x * ESCALA).toFixed(1)}px ${(recorte.y * ESCALA).toFixed(1)}px)` : undefined;
   const desloca = desvio ? `translate(${desvio.x}px, ${desvio.y}px) ` : '';
   const caixa: React.CSSProperties = {position: 'absolute', left: 0, top: 0, width: TW, height: TH_TOTAL, transform: `scale(${ESCALA})`, transformOrigin: '0 0'};

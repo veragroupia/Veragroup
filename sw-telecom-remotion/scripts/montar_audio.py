@@ -5,17 +5,23 @@ Entrada : public/narracao.mp3, public/narracao-gancho-b.mp3, dados/alinhamento.j
 Saída   : public/audio/master-a.wav, public/audio/master-b.wav, src/timing.json
 
 O que faz:
-  1. corta a narração em frases, acelera cada uma (WSOLA/atempo) e reposiciona,
-     encaixando a sílaba tônica de cada frase na grade de colcheias da trilha;
-  2. gancho A: corta a fala dentro de "internet", engasga (loop de 90 ms, 6x) a MIXAGEM
+  1. corta a narração em frases e as reposiciona na velocidade natural (sem acelerar),
+     com respiros entre as frases, encaixando a sílaba tônica de cada frase na grade da trilha;
+  2. a animação foi escrita no relógio da V3 (voz a 1,2725x, dados/roteiro-visual.json).
+     Aqui se calcula o relógio que leva cada quadro do áudio novo ao quadro da animação
+     (timing.json -> corpo.relogio): dentro da frase a animação anda a 1/1,2725 da velocidade,
+     nos respiros ela quase para, e a curva é suavizada para não dar tranco;
+  3. gancho A: corta a fala dentro de "internet", engasga (loop de 90 ms, 6x) a MIXAGEM
      inteira, degrada e faz o corte seco; gancho B: pergunta "Salto e Itu: sua internet cai?";
-  3. sintetiza a trilha (128,57 BPM = 14 frames por tempo) e os efeitos sonoros;
-  4. mixa com ducking sob a voz e masteriza em -14 LUFS / -1 dBTP.
+  4. sintetiza a trilha (112,5 BPM = 16 frames por tempo) e espalha os efeitos sonoros
+     gerados no ElevenLabs (dados/sfx/) nos eventos da animação;
+  5. mixa com ducking sob a voz e masteriza em -14 LUFS / -1 dBTP.
 
 Uso: python3 scripts/montar_audio.py
 """
 import json
 import math
+import os
 import subprocess
 from pathlib import Path
 
@@ -27,21 +33,25 @@ from scipy import signal
 RAIZ = Path(__file__).resolve().parent.parent
 SR = 48000
 FPS = 30
-SEMICOLCHEIA = 3.5  # frames
-COLCHEIA = 7
+TEMPO_F = 16  # frames por tempo -> 112,5 BPM (a V3 era 14 = 128,6 BPM: mais calmo agora)
+SEMICOLCHEIA = TEMPO_F / 4  # frames
+COLCHEIA = TEMPO_F / 2
 GRADE = SEMICOLCHEIA  # as tônicas caem em semicolcheias da trilha
-TEMPO_F = 14  # frames por tempo -> 128,571 BPM
-COMPASSO = 56
+COMPASSO = 4 * TEMPO_F
 BPM = 60 * FPS / TEMPO_F
 
 # --- quadros fixos dos ganchos ------------------------------------------------
 A_CONGELA = 42  # 1,4 s: tudo trava
 A_CORTE = 72  # 2,4 s: corte seco para o preto
-A_T0 = 100  # o feixe acende; começa o miolo
-B_T0 = 90  # 3,0 s
+# o T0 (o portal abre; começa o miolo) sai do comprimento de "Travou, né?" e de "cai?"
 GAGUEIRA_MS = 90
 GAGUEIRA_VEZES = 6
-SEGURA_FINAL = 30  # 1 s com o quadro final
+SEGURA_FINAL = 45  # 1,5 s com o quadro final (relógio do áudio)
+
+# --- relógio da animação --------------------------------------------------------
+ROTEIRO_VISUAL = json.loads((RAIZ / "dados" / "roteiro-visual.json").read_text())
+ANDAMENTO_VISUAL = ROTEIRO_VISUAL["andamento"]  # 1,2725: só o pedaço antes do congelamento usa
+SUAVE_RELOGIO = 5.0  # desvio-padrão (frames) da suavização do relógio
 
 rng = np.random.default_rng(2003)
 
@@ -62,7 +72,9 @@ def ler(caminho: Path) -> np.ndarray:
 
 
 def esticar(x: np.ndarray, tempo: float) -> np.ndarray:
-    """Acelera sem mudar o tom (WSOLA do ffmpeg, o mais limpo para fala)."""
+    """Acelera sem mudar o tom (WSOLA do ffmpeg, o mais limpo para fala). tempo 1 = intacto."""
+    if abs(tempo - 1.0) < 1e-6:
+        return x.copy()
     p = subprocess.run(
         ["ffmpeg", "-v", "error", "-f", "f64le", "-ar", str(SR), "-ac", "1", "-i", "-",
          "-af", f"atempo={tempo:.5f}", "-f", "f64le", "-"],
@@ -480,62 +492,90 @@ PAL_B = ALINH["public/narracao-gancho-b.mp3"]
 ATAQUE = 0.03  # o alinhador marca o pico da 1ª letra; o ataque real vem ~30 ms antes
 
 # id, início e fim na fonte (s), palavra-âncora (índice no alinhamento) ou None,
-# folga mínima antes (frames), multiplicador de andamento, índices das palavras
+# respiro mínimo antes (frames, além da pausa que já existe na fonte), índices das palavras.
+# Respiros maiores nas viradas de assunto: oferta, preço, chamada, assinatura.
 CORPO = [
-    ("swTelecom",   5.49,  6.94, None, 0, 1.00, range(15, 20)),
-    ("naoAcontece", 7.05,  8.39, 21,   1, 1.00, range(20, 23)),
-    ("jogo",        8.66, 11.13, 30,   2, 1.00, range(23, 31)),
-    ("serie",      11.38, 12.62, 34,   2, 1.00, range(31, 35)),
-    ("video",      12.86, 14.23, 38,   2, 1.00, range(35, 39)),
-    ("ultra",      14.49, 15.50, 39,   2, 1.00, range(39, 41)),
-    ("pegadinha",  15.60, 17.32, 43,   1, 1.00, range(41, 46)),
-    ("saltoItu",   17.54, 18.61, 47,   2, 1.00, range(46, 50)),
-    ("desde",      18.84, 20.45, 51,   1, 1.00, range(50, 55)),
-    ("combo",      20.75, 22.17, 57,   2, 1.00, range(55, 60)),
-    ("mega",       22.17, 23.93, 64,   0, 0.98, range(60, 65)),
-    ("canais",     23.95, 26.09, 66,   1, 1.00, range(65, 70)),
-    ("preco",      26.17, 30.35, 73,   2, 0.95, range(70, 84)),
-    ("toca",       30.60, 32.47, 84,   3, 1.00, range(84, 90)),
-    ("marca",      32.74, 34.04, 90,   2, 0.98, range(90, 93)),
-    ("assinatura", 34.22, 36.15, 97,   2, 0.96, range(93, 98)),
+    ("swTelecom",   5.49,  6.94, None, 0,  range(15, 20)),  # Com a SW Telecom,
+    ("naoAcontece", 7.05,  8.39, 21,   3,  range(20, 23)),  # isso não acontece.
+    ("jogo",        8.66, 11.13, 30,   8,  range(23, 31)),  # É fibra óptica que não para no jogo,
+    ("serie",      11.38, 12.62, 34,   5,  range(31, 35)),  # não para na série,
+    ("video",      12.86, 14.23, 38,   5,  range(35, 39)),  # não para no vídeo.
+    ("ultra",      14.49, 15.50, 39,   8,  range(39, 41)),  # Ultra rápida
+    ("pegadinha",  15.60, 17.32, 43,   3,  range(41, 46)),  # e sem pegadinha no contrato.
+    ("saltoItu",   17.54, 18.61, 47,   8,  range(46, 50)),  # Em Salto e Itu,
+    ("desde",      18.84, 20.45, 51,   4,  range(50, 55)),  # desde 2003.
+    ("combo",      20.75, 22.17, 57,   12, range(55, 60)),  # E o combo mais pedido
+    ("mega",       22.17, 23.93, 64,   2,  range(60, 65)),  # tem 350 mega
+    ("canais",     23.95, 26.09, 66,   3,  range(65, 70)),  # com Telecine e Universal+.
+    ("preco",      26.17, 30.35, 73,   10, range(70, 84)),  # A partir de R$ 119,99 por mês.
+    ("toca",       30.60, 32.47, 84,   12, range(84, 90)),  # Toca no link e assina já!
+    ("marca",      32.74, 34.04, 90,   12, range(90, 93)),  # SW Telecom.
+    ("assinatura", 34.22, 36.15, 97,   6,  range(93, 98)),  # A internet que não para.
 ]
 INICIO_CORPO = 2.0  # a voz entra 2 frames depois do T0
 
 
-def planejar(r: float):
-    """Posiciona os segmentos (frames relativos ao T0) para o andamento global r."""
+def planejar():
+    """Posiciona os segmentos (frames relativos ao T0) na velocidade natural da voz."""
     plano = []
     fim_ant = None
-    for sid, ini, fim, anc, folga, mult, idx in CORPO:
-        tempo = r * mult
-        dur = (fim - ini) / tempo * FPS
-        comeco = INICIO_CORPO if fim_ant is None else fim_ant + folga
+    for sid, ini, fim, anc, respiro, idx in CORPO:
+        dur = (fim - ini) * FPS
+        comeco = INICIO_CORPO if fim_ant is None else fim_ant + respiro
         anc_f = None
         if anc is not None:
-            desl = (PAL[anc]["ini"] - ATAQUE - ini) / tempo * FPS
+            desl = (PAL[anc]["ini"] - ATAQUE - ini) * FPS
             alvo = math.ceil((comeco + desl - 1e-6) / GRADE) * GRADE
             comeco = alvo - desl
             anc_f = alvo
-        palavras = [{"w": PAL[i]["w"], "f": round(comeco + (PAL[i]["ini"] - ATAQUE - ini) / tempo * FPS, 2),
-                     "ff": round(comeco + (PAL[i]["fim"] + 0.04 - ini) / tempo * FPS, 2)} for i in idx]
-        plano.append({"id": sid, "ini": comeco, "fim": comeco + dur, "ancora": anc_f, "tempo": tempo,
+        palavras = [{"w": PAL[i]["w"], "f": round(comeco + (PAL[i]["ini"] - ATAQUE - ini) * FPS, 2),
+                     "ff": round(comeco + (PAL[i]["fim"] + 0.04 - ini) * FPS, 2)} for i in idx]
+        plano.append({"id": sid, "ini": comeco, "fim": comeco + dur, "ancora": anc_f, "tempo": 1.0,
                       "fonte": (ini, fim), "palavras": palavras})
         fim_ant = comeco + dur
     return plano
 
 
-def escolher_andamento(limite_ancora_final: float):
-    melhor = None
-    r = 1.15
-    while r <= 1.45:
-        p = planejar(r)
-        if p[-1]["ancora"] <= limite_ancora_final:
-            melhor = (r, p)
-            break
-        r += 0.0025
-    if melhor is None:
-        raise SystemExit("não coube em 28 s")
-    return melhor
+def relogio(plano_a, dur_a: int):
+    """Quadro da animação (relógio da V3) para cada quadro inteiro do miolo no áudio novo.
+
+    Pares (áudio, animação) no início de cada palavra e no fim da última palavra de cada frase:
+    dentro da frase a animação anda a 1/1,2725 (a voz deixou de ser acelerada); nos respiros
+    ela anda devagar, e no fim (seguraFinal) estica o último segundo da V3. A curva é suavizada
+    com uma gaussiana para a câmera não dar tranco quando a velocidade muda.
+    """
+    vis = {s["id"]: s for s in ROTEIRO_VISUAL["segmentos"]}
+    pares = [(0.0, 0.0)]
+    for i, s in enumerate(plano_a):
+        sv = vis[s["id"]]
+        for wa, wv in zip(s["palavras"], sv["palavras"]):
+            pares.append((wa["f"], wv["f"]))
+        ult_a, ult_v = s["palavras"][-1]["ff"], sv["palavras"][-1]["ff"]
+        if i + 1 < len(plano_a):
+            prox_a = plano_a[i + 1]["palavras"][0]["f"]
+            prox_v = vis[plano_a[i + 1]["id"]]["palavras"][0]["f"]
+            if ult_a < prox_a and ult_v < prox_v:
+                pares.append((ult_a, ult_v))
+        else:
+            pares.append((ult_a, ult_v))
+    pares.append((float(dur_a), float(ROTEIRO_VISUAL["duracao"])))
+    xa, xv = np.array(pares).T
+    assert np.all(np.diff(xa) > 0) and np.all(np.diff(xv) >= 0), "relógio não monotônico"
+    pad = int(4 * SUAVE_RELOGIO)
+    a = np.arange(-pad, dur_a + pad + 1, dtype=float)
+    v = np.interp(a, xa, xv, left=np.nan, right=np.nan)
+    # fora do miolo o relógio anda a 1:1 antes do T0 e mantém a última velocidade depois
+    v[a < 0] = a[a < 0]
+    taxa_fim = (xv[-1] - xv[-2]) / (xa[-1] - xa[-2])
+    v[a > dur_a] = xv[-1] + (a[a > dur_a] - dur_a) * taxa_fim
+    k = np.arange(-pad, pad + 1)
+    g = np.exp(-0.5 * (k / SUAVE_RELOGIO) ** 2)
+    g /= g.sum()
+    vs = np.convolve(v, g, mode="same")[pad: pad + dur_a + 1]
+    # o T0 fica exato (o gancho entrega o portal no quadro 0) e o resto segue suave
+    vs -= vs[0] * np.exp(-np.arange(len(vs)) / 6.0)
+    erro = max(abs(np.interp(pa, np.arange(len(vs)), vs) - pv) for pa, pv in pares[1:-1])
+    return vs, pares, erro
 
 
 # =============================================================================
@@ -583,17 +623,77 @@ def masterizar(x: np.ndarray, alvo: float = -14.0) -> np.ndarray:
     return x
 
 
+# =============================================================================
+# efeitos sonoros (gerados no ElevenLabs, dados/sfx/)
+# =============================================================================
+SFX_DIR = RAIZ / "dados" / "sfx"
+PRE = am(30)  # o miolo tem 1 s de pré-rolagem para os efeitos que começam antes do T0
+RABO = am(30)  # e os ganchos, 1 s de cauda para os que atravessam o T0
+FX_BUS = 1.1
+_SFX = {}
+
+
+def ler_est(caminho: Path) -> np.ndarray:
+    raw = subprocess.run(
+        ["ffmpeg", "-v", "error", "-i", str(caminho), "-ac", "2", "-ar", str(SR), "-f", "f64le", "-"],
+        capture_output=True, check=True).stdout
+    return np.frombuffer(raw, dtype="<f8").copy().reshape(-1, 2)
+
+
+def efeito(nome: str):
+    """Carrega dados/sfx/<nome>.mp3 em estéreo, nivelado pelo trecho mais forte
+    (janela de 50 ms a -12 dBFS RMS), para os ganhos abaixo serem comparáveis.
+    Devolve (x, inicio, pico) em amostras: inicio = 1ª amostra acima de -30 dB do pico;
+    pico = centro da janela mais forte."""
+    if nome not in _SFX:
+        from scipy.ndimage import uniform_filter1d
+        x = ler_est(SFX_DIR / f"{nome}.mp3")
+        e = np.sqrt(uniform_filter1d((x ** 2).mean(axis=1), int(0.05 * SR)))
+        pico = int(np.argmax(e))
+        x = x * (0.25 / e[pico])
+        x /= max(1.0, np.abs(x).max())
+        a = np.abs(x).max(axis=1)
+        inicio = int(np.argmax(a > 0.03 * a.max()))
+        _SFX[nome] = (x, inicio, pico)
+    return _SFX[nome]
+
+
+def tocar(buf, base: int, f: float, nome: str, ganho: float, por: str = "inicio",
+          ate_s=None, desde_s: float = 0.0, solta_ms: float = 60, tom: float = 0.0):
+    """Põe o efeito no quadro f (base = amostra do quadro 0 em buf).
+    por='inicio': o ataque cai em f; por='pico': o ponto mais forte cai em f.
+    desde_s/ate_s aparam o começo/comprimento; tom transpõe em semitons (reamostragem)."""
+    x, ini, pk = efeito(nome)
+    a = int(desde_s * SR)
+    y = x[a:]
+    if ate_s is not None:
+        y = y[: int(ate_s * SR)]
+    y = fade(y, 25 if a else 0, solta_ms)
+    ref = max(0, ini - a) if por == "inicio" else pk - a
+    if tom:
+        fator = 2 ** (tom / 12)
+        y = signal.resample_poly(y, 1000, int(round(1000 * fator)), axis=0)
+        ref = int(ref / fator)
+    soma(buf, base + am(f) - ref, y, ganho)
+
+
 def main():
     voz_src = ler(RAIZ / "public" / "narracao.mp3")
     voz_b_src = ler(RAIZ / "public" / "narracao-gancho-b.mp3")
 
-    # ---- andamento global: âncora final em múltiplo de colcheia, total <= 28 s
-    limite = 28 * FPS - SEGURA_FINAL - A_T0
-    r, plano = escolher_andamento(limite)
-    fim_corpo = plano[-1]["ancora"]  # quadro do acorde final (rel. T0)
+    # ---- voz em velocidade natural e o relógio que leva o áudio ao quadro da animação
+    plano = planejar()
+    fim_corpo = plano[-1]["ancora"]  # quadro do acorde final no áudio (rel. T0)
     dur_corpo = int(math.ceil(fim_corpo)) + SEGURA_FINAL
-    print(f"andamento da voz: {r:.4f}x  |  miolo: {dur_corpo} frames  |  A: {A_T0 + dur_corpo} f = {(A_T0 + dur_corpo) / FPS:.2f} s"
-          f"  |  B: {B_T0 + dur_corpo} f = {(B_T0 + dur_corpo) / FPS:.2f} s")
+    rel_vis, pares_rel, erro_rel = relogio(plano, dur_corpo)
+    print(f"voz em velocidade natural  |  miolo: {dur_corpo} frames = {dur_corpo / FPS:.2f} s"
+          f"  |  relógio: {len(pares_rel)} pares, erro máx. {erro_rel:.2f} quadro")
+
+    def para_audio(v: float) -> float:
+        """Quadro da animação (relógio V3) -> quadro do áudio novo (rel. T0)."""
+        if v <= 0:
+            return v
+        return float(np.interp(v, rel_vis, np.arange(len(rel_vis))))
 
     def cortar(src, ini, fim, tempo):
         seg = fade(src[int(ini * SR): int(fim * SR)], 5, 8)
@@ -613,10 +713,7 @@ def main():
     cue = {s["id"]: s["ancora"] if s["ancora"] is not None else s["ini"] for s in plano}
     seg_por_id = {s["id"]: s for s in plano}
 
-    def pal(sid, k):
-        return seg_por_id[sid]["palavras"][k]["f"]
-
-    # ---- trilha do miolo
+    # ---- trilha do miolo (relógio do áudio)
     secoes = [
         (0, cue["saltoItu"], "base"),
         (cue["saltoItu"], cue["combo"], "respiro"),
@@ -626,62 +723,78 @@ def main():
     st = trilha(dur_corpo, fim_corpo, secoes, mudos, sem_chimbal_ate=math.floor(seg_por_id["jogo"]["ini"] / COLCHEIA) * COLCHEIA)
     musica_corpo = mixar_trilha(st)[: n_corpo]
 
-    # ---- efeitos do miolo
-    fx = np.zeros((n_corpo, 2))
+    # ---- efeitos do miolo: cada um num acontecimento da animação (quadros do relógio visual)
+    VIS = {s["id"]: s for s in ROTEIRO_VISUAL["segmentos"]}
 
-    def em(f, som, ganho=1.0):
-        soma(fx, am(f), som, ganho)
+    def dita(sid, k):
+        return VIS[sid]["palavras"][k]["f"]
 
-    def antes(f, som, ganho=1.0):
-        """Termina exatamente no quadro f (subidas e whooshes de antecipação)."""
-        soma(fx, am(f) - len(som), som, ganho)
+    def anc(sid):
+        return VIS[sid]["ancora"]
 
-    em(0, impacto(1.0, 0.32), 0.9)
-    em(-3, whoosh(0.5, 1, 7000), 0.5)
-    em(cue["naoAcontece"], impacto(0.6, 0.18), 0.5)
-    # jogo / série / vídeo: três batidas subindo
-    antes(seg_por_id["jogo"]["ini"] + 3, whoosh(0.36, -1), 0.42)
-    for k, sid in enumerate(("jogo", "serie", "video")):
-        em(cue[sid], est(pop(520 * 2 ** (k * 4 / 12))), 0.5)
-        em(cue[sid], impacto(0.5, 0.14), 0.5)
-        if k:
-            antes(seg_por_id[sid]["ini"] + 2, whoosh(0.3, 1 if k % 2 else -1), 0.36)
-    # ultra rápida / sem pegadinha
-    antes(cue["ultra"] + 2, whoosh(0.34, 1, 8000), 0.5)
-    em(cue["ultra"], impacto(0.55, 0.16), 0.5)
-    em(cue["pegadinha"], impacto(0.8, 0.2), 0.62)
-    em(pal("pegadinha", 4), est(tique(1800, 0.7)), 0.35)
-    # Salto e Itu / desde 2003
-    antes(cue["saltoItu"] + 2, whoosh(0.4, -1, 4200), 0.45)
-    em(cue["saltoItu"], est(pop(392), -0.3), 0.42)
-    em(pal("saltoItu", 3), est(pop(494), 0.3), 0.42)
-    em(cue["desde"], impacto(0.7, 0.2), 0.55)
-    antes(cue["combo"], subida((cue["combo"] - cue["desde"]) / FPS - 0.1), 0.3)
-    # oferta
-    em(cue["combo"], impacto(0.95, 0.3), 0.75)
-    ini_cont = pal("mega", 1)  # "trezentos"
-    fim_cont = cue["mega"]
-    passos = int((fim_cont - ini_cont) / 1.5)
-    for k in range(passos):
-        u = k / max(1, passos - 1)
-        em(ini_cont + (fim_cont - ini_cont) * u ** 0.85, est(tique(1500 + 2200 * u, 0.5 + 0.4 * u), (k % 2) * 0.6 - 0.3), 0.32)
-    em(cue["mega"], impacto(1.0, 0.3), 0.85)
-    em(cue["mega"], est(pop(880)), 0.3)
-    em(cue["canais"], est(pop(660), -0.4), 0.42)
-    em(pal("canais", 3), est(pop(784), 0.4), 0.42)
-    antes(cue["preco"], subida(min(1.3, (cue["preco"] - cue["canais"]) / FPS - 0.05), 200, 11000), 0.42)
-    antes(480, whoosh(0.32, -1, 5000), 0.36)  # chicote da câmera até o preço (470–479)
-    em(cue["preco"], impacto(1.15, 0.36), 1.0)
-    em(cue["preco"], whoosh(0.5, 1, 9000), 0.3)
-    em(pal("preco", 12), est(tique(2000, 0.6)), 0.3)  # "por"
-    # CTA
-    antes(cue["toca"] + 2, whoosh(0.4, 1, 6000), 0.45)
-    em(cue["toca"], est(toque()), 0.7)
-    em(pal("toca", 5), est(toque()), 0.85)  # "já"
-    em(pal("toca", 5), est(pop(988)), 0.28)
-    em(cue["marca"], impacto(0.6, 0.2), 0.5)
-    antes(fim_corpo, subida(0.55, 400, 9000), 0.22)
-    em(fim_corpo, impacto(0.9, 0.4), 0.7)
+    fx = np.zeros((PRE + n_corpo, 2))
+
+    def fv(v, nome, ganho, **kw):
+        tocar(fx, PRE, para_audio(v), nome, ganho, **kw)
+
+    # T0: o portal do gancho abre no mundo claro
+    fv(4, "whoosh_portal_1", 0.5, por="pico")
+    fv(0, "impacto_3", 0.3)
+    # "isso não acontece": a gota cai, bate, estoura; o risco; o mergulho no cabo
+    fv(42, "tique_2", 0.59)
+    fv(47, "pop_3", 0.65)
+    fv(dita("naoAcontece", 1) + 2, "marcador_4", 0.4)
+    fv(73, "whoosh_portal_2", 0.5, por="pico")
+    # a fibra acende e se enrola
+    fv(72, "fibra_1", 0.3, ate_s=1.2, solta_ms=300)
+    fv(101, "whoosh_suave_4", 0.3, por="pico")
+    # jogo / série / vídeo: um pop por ícone, subindo
+    for k, (sid, i) in enumerate((("jogo", 6), ("serie", 2), ("video", 2))):
+        fv(dita(sid, i) - 1, "pop_2", 0.59, tom=(0, 3, 7)[k])
+    # ultra rápida: a câmera dispara
+    fv(anc("ultra"), "whoosh_suave_2", 0.42, por="pico")
+    # o contrato chega e ganha os dois checks
+    fv(238, "whoosh_suave_3", 0.28, por="pico")
+    fv(dita("pegadinha", 4) + 1, "tique_1", 0.65)
+    fv(dita("pegadinha", 4) + 6, "tique_1", 0.65, tom=3)
+    # Salto e Itu: dois pinos
+    fv(dita("saltoItu", 1), "pop_4", 0.55)
+    fv(dita("saltoItu", 3), "pop_4", 0.55, tom=4)
+    # desde 2003: a régua dos anos corre e trava
+    fv(dita("desde", 4), "contador_1", 0.35, por="pico", desde_s=0.3)
+    fv(343, "whoosh_portal_4", 0.5, por="pico")
+    # combo: etiqueta, selo, seta
+    fv(dita("combo", 2), "impacto_4", 0.38)
+    fv(dita("combo", 3), "pop_4", 0.55, tom=2)
+    fv(dita("combo", 4), "marcador_1", 0.36)
+    # 350 mega: os dígitos rolam e travam um a um
+    fv(dita("mega", 1) + 2, "tique_2", 0.39)
+    fv(dita("mega", 3) + 1, "tique_2", 0.39, tom=2)
+    fv(anc("mega") - 2, "contador_3", 0.32, por="pico")
+    fv(anc("mega"), "impacto_3", 0.5)
+    # a órbita vira TV; os canais chegam
+    fv(421, "whoosh_suave_3", 0.3, por="pico")
+    fv(dita("canais", 0) + 2, "tv_4", 0.42)
+    for k, f in enumerate((dita("canais", 1), dita("canais", 3), dita("canais", 3) + 8)):
+        fv(f, "pop_3", 0.47, tom=(0, 2, 5)[k])
+    fv(478, "whoosh_portal_3", 0.5, por="pico")
+    # preço: sobe, bate no 119, R$, ",99" brilha, risco embaixo
+    fv(anc("preco"), "subida_4", 0.32, por="pico", solta_ms=40)
+    fv(anc("preco"), "impacto_1", 0.7)
+    fv(dita("preco", 6), "pop_2", 0.39, tom=-2)
+    fv(dita("preco", 8), "ting_1", 0.3, solta_ms=600)
+    fv(dita("preco", 11), "marcador_3", 0.3)
+    # o preço vira botão; o dedo clica; portal
+    fv(590, "whoosh_suave_4", 0.32, por="pico")
+    fv(598, "pop_2", 0.49, tom=2)
+    fv(dita("toca", 5), "clique_4", 0.72)
+    fv(633, "whoosh_portal_2", 0.5, por="pico")
+    # marca e assinatura
+    fv(dita("marca", 0), "brilho_4", 0.3, solta_ms=500)
+    fv(dita("marca", 2), "impacto_3", 0.32)
+    fv(ROTEIRO_VISUAL["acordeFinal"], "brilho_1", 0.26, solta_ms=600)
+    fv(716, "pop_4", 0.49, tom=2)
+    fv(726, "clique_2", 0.65)
 
     def duck(musica, voz, prof=0.56):
         e = envelope(voz)
@@ -690,20 +803,29 @@ def main():
 
     alvo_musica = -21.0
     musica_corpo *= db(alvo_musica - lufs(musica_corpo[: am(fim_corpo)]))
-    corpo = est(voz_corpo, 0.0) * math.sqrt(2) + duck(musica_corpo, voz_corpo) + fx * 0.6
+    corpo = np.zeros((PRE + n_corpo, 2))
+    corpo[PRE:] += est(voz_corpo, 0.0) * math.sqrt(2) + duck(musica_corpo, voz_corpo)
+    # os efeitos abaixam um pouco quando a voz fala (a palavra sempre ganha)
+    corpo += duck(fx, np.concatenate([np.zeros(PRE), voz_corpo]), 0.3) * FX_BUS
+    print(f"efeitos do miolo: {lufs(fx[PRE: PRE + am(dur_corpo)] * FX_BUS):.1f} LUFS (voz -16)")
+    if os.environ.get("SW_STEMS"):  # depuração: grava as trilhas separadas do miolo
+        d = Path(os.environ["SW_STEMS"])
+        d.mkdir(parents=True, exist_ok=True)
+        sf.write(d / "voz.wav", est(voz_corpo) * math.sqrt(2), SR)
+        sf.write(d / "musica.wav", duck(musica_corpo, voz_corpo), SR)
+        sf.write(d / "fx.wav", duck(fx, np.concatenate([np.zeros(PRE), voz_corpo]), 0.3)[PRE:] * FX_BUS, SR)
 
     # =========================================================================
     # gancho A — travamento falso
     # =========================================================================
-    r_a = r * 0.955
+    r_a = ANDAMENTO_VISUAL * 0.955  # só o trecho antes do congelamento é acelerado (cabe em 1,4 s)
     ini_a = 0.0
     tonica = PAL[5]["ini"] + 0.30  # dentro do "NÉ" de "interNEt" (vogal aberta, 1,62-1,79 s)
     seg = fade(voz_src[int(ini_a * SR): int((tonica + 0.25) * SR)], 1, 5)
     esticada = esticar(seg, r_a)
-    # o trecho usado termina no quadro do congelamento; deslocamos para a tônica cair lá
     n_cong = am(A_CONGELA)
     corte_fonte = int((tonica - ini_a) / r_a * SR)
-    desloc = n_cong - corte_fonte  # normalmente pequeno e positivo
+    desloc = n_cong - corte_fonte
     pre_voz = np.zeros(n_cong)
     if desloc >= 0:
         pre_voz[desloc:] = esticada[: n_cong - desloc]
@@ -713,16 +835,23 @@ def main():
     palavras_a = [{"w": PAL[i]["w"], "f": round(max(0.0, desloc / SR * FPS + (PAL[i]["ini"] - ATAQUE - ini_a) / r_a * FPS), 2)}
                   for i in range(0, 6)]
 
+    # "Travou, né?" na velocidade natural, e um respiro antes do portal
+    travou = cortar(voz_src, 4.03, 4.95, 1.0) * ganho_voz
+    ini_travou = A_CORTE + 3
+    f_ne = ini_travou + (PAL[14]["ini"] - ATAQUE - 4.03) * FPS
+    fim_travou = ini_travou + len(travou) / SR * FPS
+    A_T0 = int(math.ceil(fim_travou + 8))
+
     # trilha do gancho: o mesmo groove "cheio", como um comercial comum que vai travar
     st_a = trilha(A_CONGELA + 30, A_CONGELA + 30, [(0, 999, "cheia")], [])
     pre_mus = mixar_trilha({k: v for k, v in st_a.items() if k != "final"})[: n_cong]
     pre_mus *= db(alvo_musica + 2.5 - lufs(np.tile(pre_mus, (4, 1))))
     pre = est(pre_voz) * math.sqrt(2) + duck(pre_mus, pre_voz, 0.4)
-    soma(pre, 0, whoosh(0.3, 1, 6000), 0.3)
 
     n_a0 = am(A_T0)
-    gancho_a = np.zeros((n_a0, 2))
+    gancho_a = np.zeros((n_a0 + RABO, 2))
     gancho_a[:n_cong] = pre
+    tocar(gancho_a, 0, 0, "whoosh_suave_1", 0.28)
     # engasgo: os últimos 90 ms da mixagem, 6 vezes
     laco_n = int(GAGUEIRA_MS / 1000 * SR)
     laco = fade(pre[-laco_n:], 1.5, 1.5)
@@ -742,41 +871,33 @@ def main():
     agonia = fita[i0] * (1 - fr_) + fita[i0 + 1] * fr_
     agonia = filtro(agonia, "lowpass", 1400) * ((1 - u) ** 1.3)[:, None] * 0.9
     gancho_a[p:p + n_ag] += agonia
-    # estalos digitais e bipes de "carregando"
-    soma(gancho_a, n_cong, falha((A_CORTE - 2 - A_CONGELA) / FPS, 30), 0.1)
-    for k, f in enumerate(np.arange(A_CONGELA + 17, A_CORTE - 4, 4.5)):
-        soma(gancho_a, am(f), est(bip(1320 if k % 2 else 1100, 0.035), 0.0), 0.1)
+    # o sinal digital se desfaz por baixo do engasgo
+    tocar(gancho_a, 0, A_CONGELA, "glitch_4", 0.2, ate_s=(A_CORTE - 2 - A_CONGELA) / FPS, solta_ms=90)
     gancho_a[am(A_CORTE - 2): am(A_CORTE)] *= 0.0
     # corte seco: pancada + fundo grave + subida até o T0
-    soma(gancho_a, am(A_CORTE), impacto(1.2, 0.42), 1.0 * 0.6)
+    tocar(gancho_a, 0, A_CORTE, "impacto_1", 0.62)
     n_pos = n_a0 - am(A_CORTE)
     t = np.arange(n_pos) / SR
     fundo = (np.sin(2 * math.pi * 55 * t) * 0.5 + np.sin(2 * math.pi * 82.4 * t + 1) * 0.25) * (0.75 + 0.25 * np.sin(2 * math.pi * 3.2 * t))
     fundo = est(fade(fundo, 30, 30)) + filtro(np.stack([ruido(n_pos), ruido(n_pos)], axis=1), "lowpass", 500) * 0.05
     soma(gancho_a, am(A_CORTE), fundo, 0.16)
-    # "Travou, né?"
-    r_t = r * 0.93
-    travou = cortar(voz_src, 4.03, 4.95, r_t) * ganho_voz
-    ini_travou = A_CORTE + 3
     soma(gancho_a, am(ini_travou), est(travou) * math.sqrt(2))
-    f_ne = ini_travou + (PAL[14]["ini"] - ATAQUE - 4.03) / r_t * FPS
-    fim_travou = ini_travou + len(travou) / SR * FPS
-    sub = subida((A_T0 - (A_CORTE + 12)) / FPS, 160, 8000)
-    soma(gancho_a, n_a0 - len(sub), sub, 0.34 * 0.6)
+    tocar(gancho_a, 0, A_T0, "subida_3", 0.34, por="pico", desde_s=0.35, solta_ms=30)
 
     # =========================================================================
-    # gancho B — pergunta
+    # gancho B — pergunta (velocidade natural)
     # =========================================================================
-    n_b0 = am(B_T0)
-    gancho_b = np.zeros((n_b0, 2))
-    r_b = 1.12
+    r_b = 1.0
     b1 = cortar(voz_b_src, PAL_B[0]["ini"] - 0.06, PAL_B[2]["fim"] + 0.16, r_b)
     b2 = cortar(voz_b_src, PAL_B[3]["ini"] - 0.06, len(voz_b_src) / SR, r_b)
     g_b = db(-16.0 - lufs(np.tile(np.stack([b2, b2], axis=1), (3, 1))))
     ini_b1 = 2.0
     desl_cai = (PAL_B[5]["ini"] - ATAQUE - (PAL_B[3]["ini"] - 0.06)) / r_b * FPS
-    f_cai = math.ceil(ini_b1 + len(b1) / SR * FPS + 3 + desl_cai)
+    f_cai = math.ceil(ini_b1 + len(b1) / SR * FPS + 5 + desl_cai)
     ini_b2 = f_cai - desl_cai
+    B_T0 = f_cai + 42
+    n_b0 = am(B_T0)
+    gancho_b = np.zeros((n_b0 + RABO, 2))
     voz_b = np.zeros(n_b0)
     voz_b[am(ini_b1): am(ini_b1) + len(b1)] += b1 * g_b
     fim_b2 = min(n_b0, am(ini_b2) + len(b2))
@@ -792,37 +913,33 @@ def main():
     soma(tens, 0, pad_acorde((47, 59, 62, 66), f_cai / FPS), 0.3)
     tens[am(f_cai):] *= 0
     tens *= db(alvo_musica + 2 - lufs(np.tile(tens[: am(f_cai)], (4, 1))))
-    gancho_b += est(voz_b) * math.sqrt(2) + duck(tens, voz_b, 0.4)
-    soma(gancho_b, 0, whoosh(0.3, 1, 6000), 0.3)
-    soma(gancho_b, am(palavras_b[0]["f"]), impacto(0.6, 0.16), 0.3)
-    soma(gancho_b, am(palavras_b[3]["f"]) - int(0.3 * SR), whoosh(0.3, -1), 0.24)
-    soma(gancho_b, am(f_cai), desliga(0.6), 0.3)
-    soma(gancho_b, am(f_cai), impacto(1.0, 0.3), 0.5)
-    soma(gancho_b, am(f_cai + 4), falha((B_T0 - f_cai - 8) / FPS, 14), 0.05)
+    gancho_b[:n_b0] += est(voz_b) * math.sqrt(2) + duck(tens, voz_b, 0.4)
+    tocar(gancho_b, 0, 0, "whoosh_suave_2", 0.28)
+    tocar(gancho_b, 0, palavras_b[0]["f"], "impacto_2", 0.26)
+    tocar(gancho_b, 0, palavras_b[3]["f"] - 2, "whoosh_suave_3", 0.22, por="pico")
+    tocar(gancho_b, 0, f_cai, "desliga_3", 0.42)
+    tocar(gancho_b, 0, f_cai, "impacto_1", 0.5)
+    tocar(gancho_b, 0, f_cai + 4, "glitch_1", 0.07, ate_s=(B_T0 - f_cai - 14) / FPS, solta_ms=200)
     n_pos = n_b0 - am(f_cai)
     t = np.arange(n_pos) / SR
     fundo = (np.sin(2 * math.pi * 55 * t) * 0.5 + np.sin(2 * math.pi * 82.4 * t + 1) * 0.25) * (0.75 + 0.25 * np.sin(2 * math.pi * 3.2 * t))
     soma(gancho_b, am(f_cai), est(fade(fundo, 30, 30)), 0.16)
-    sub = subida((B_T0 - (f_cai + 12)) / FPS, 160, 8000)
-    soma(gancho_b, n_b0 - len(sub), sub, 0.34 * 0.6)
+    tocar(gancho_b, 0, B_T0, "subida_3", 0.34, por="pico", desde_s=0.35, solta_ms=30)
 
     # =========================================================================
     # emenda, master e exportação
     # =========================================================================
-    saidas = {}
     for nome, gancho, t0 in (("a", gancho_a, A_T0), ("b", gancho_b, B_T0)):
         total_f = t0 + dur_corpo
         mix = np.zeros((am(total_f), 2))
-        mix[: len(gancho)] += gancho
-        # o whoosh do T0 começa 3 frames antes: o miolo entra com esse recuo
-        recuo = am(3)
-        soma(mix, len(gancho) - recuo, corpo_com_recuo(corpo, fx, recuo), 1.0)
+        n = min(len(gancho), len(mix))
+        mix[:n] += gancho[:n]
+        soma(mix, am(t0) - PRE, corpo, 1.0)
         mix = fade(mix, 0, 90)
         mix = masterizar(mix)
         destino = RAIZ / "public" / "audio" / f"master-{nome}.wav"
         destino.parent.mkdir(parents=True, exist_ok=True)
         sf.write(destino, mix, SR, subtype="PCM_16")
-        saidas[nome] = (destino, total_f)
         print(f"{destino.name}: {len(mix) / SR:.3f} s, {lufs(mix):.2f} LUFS, pico {20 * math.log10(np.abs(mix).max()):.2f} dBFS")
 
     # ---- timing.json
@@ -835,7 +952,7 @@ def main():
         "altura": 1920,
         "bpm": round(BPM, 3),
         "framesPorTempo": TEMPO_F,
-        "andamentoVoz": round(r, 4),
+        "andamentoVoz": 1.0,
         "seguraFinal": SEGURA_FINAL,
         "ganchoA": {
             "duracao": A_T0,
@@ -853,29 +970,27 @@ def main():
             "palavras": palavras_b,
         },
         "corpo": {
+            "nota": ("duracao e relogio estão no relógio do áudio; segmentos, acordeFinal e duracaoVisual, "
+                     "no relógio da animação (paraVisual em src/lib/tempo.ts faz a conversão)"),
             "duracao": dur_corpo,
-            "acordeFinal": fim_corpo,
-            "segmentos": [
-                {"id": s["id"], "ini": r2(s["ini"]), "fim": r2(s["fim"]),
-                 "ancora": s["ancora"] if s["ancora"] is not None else r2(s["ini"]),
-                 "palavras": s["palavras"]}
-                for s in plano
-            ],
+            "duracaoVisual": ROTEIRO_VISUAL["duracao"],
+            "acordeFinal": ROTEIRO_VISUAL["acordeFinal"],
+            "acordeFinalAudio": r2(fim_corpo),
+            "segmentos": ROTEIRO_VISUAL["segmentos"],
+            "ancorasAudio": {s["id"]: r2(cue[s["id"]]) for s in plano},
+            "relogio": [round(float(v), 3) for v in rel_vis],
         },
         "totalA": A_T0 + dur_corpo,
         "totalB": B_T0 + dur_corpo,
     }
     (RAIZ / "src" / "timing.json").write_text(json.dumps(timing, ensure_ascii=False, indent=1) + "\n")
-    for s in timing["corpo"]["segmentos"]:
-        print(f"  {s['id']:12s} ini {s['ini']:7.2f}  âncora {s['ancora']:7.2f}  fim {s['fim']:7.2f}   (A: {s['ini'] + A_T0:7.2f} → {s['fim'] + A_T0:7.2f})")
-    print("gancho A:", json.dumps(timing["ganchoA"], ensure_ascii=False))
-    print("gancho B:", json.dumps(timing["ganchoB"], ensure_ascii=False))
-
-
-def corpo_com_recuo(corpo: np.ndarray, fx: np.ndarray, recuo: int) -> np.ndarray:
-    """O miolo começa no T0, mas o whoosh de entrada foi escrito em -3 frames (cortado por soma()).
-    Aqui só devolvemos o miolo precedido de silêncio do tamanho do recuo."""
-    return np.concatenate([np.zeros((recuo, 2)), corpo])
+    for s in plano:
+        sv = VIS[s["id"]]
+        print(f"  {s['id']:12s} áudio {s['ini']:7.2f} → {s['fim']:7.2f}  âncora {cue[s['id']]:7.2f}"
+              f"   | animação {sv['ini']:7.2f} → {sv['fim']:7.2f}   (A: {(s['ini'] + A_T0) / FPS:5.2f} s)")
+    print("gancho A:", json.dumps({k: v for k, v in timing["ganchoA"].items() if k != "palavras"}, ensure_ascii=False))
+    print("gancho B:", json.dumps({k: v for k, v in timing["ganchoB"].items() if k != "palavras"}, ensure_ascii=False))
+    print(f"total A {timing['totalA']} frames = {timing['totalA'] / FPS:.2f} s  |  total B {timing['totalB']} = {timing['totalB'] / FPS:.2f} s")
 
 
 if __name__ == "__main__":

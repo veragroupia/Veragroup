@@ -2,7 +2,7 @@ import React, {useMemo} from 'react';
 import {AbsoluteFill, Img, staticFile, useCurrentFrame} from 'remotion';
 import {Audio} from '@remotion/media';
 import type {Props} from '../schema';
-import {Contexto, t0De} from '../lib/tempo';
+import {Contexto, paraVisual, t0De, taxa} from '../lib/tempo';
 import {PortaoDeFontes} from '../lib/fontes';
 import {Guias} from '../componentes/Guias';
 import {FiltrosMovimento} from './tipo';
@@ -19,7 +19,10 @@ export const Anuncio: React.FC<Props & {semAudio?: boolean}> = ({semAudio, ...pr
   const v = props.variante;
   const t0 = t0De(v);
   const regioes = useMemo(() => corrente(v, props), [v, props]);
-  const r = frame - t0;
+  // quadro da animação: o áudio corre no relógio do vídeo, as cenas no da animação
+  const a = frame - t0;
+  const r = paraVisual(a);
+  const vel = taxa(a);
   const ativas = ativasEm(regioes, r);
   return (
     <AbsoluteFill style={{background: '#000', overflow: 'hidden'}}>
@@ -27,8 +30,8 @@ export const Anuncio: React.FC<Props & {semAudio?: boolean}> = ({semAudio, ...pr
       <Contexto.Provider value={{variante: v, t0, props}}>
         <PortaoDeFontes>
           <FiltrosMovimento />
-          {ativas.map((a) => (
-            <Camada key={a.reg.id} reg={a.reg} r={r} recorte={a.recorte} desvio={a.desvio} />
+          {ativas.map((c) => (
+            <Camada key={c.reg.id} reg={c.reg} r={r} vel={vel} recorte={c.recorte} desvio={c.desvio} />
           ))}
           {/* granulação leve, só textura */}
           <Img

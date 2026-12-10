@@ -81,13 +81,14 @@ export const comVida = (base: (f: number) => Cam, impactos: [number, number][] =
 };
 
 /**
- * Desfoque de movimento da câmera: mede quanto o centro da tela anda entre meio quadro antes
- * e meio depois e devolve o filtro direcional (eixo dominante) mais um desfoque de zoom.
+ * Desfoque de movimento da câmera: mede quanto o centro da tela anda entre meio quadro de vídeo
+ * antes e meio depois e devolve o filtro direcional (eixo dominante) mais um desfoque de zoom.
+ * `vel` = quadros da animação por quadro de vídeo (o relógio desacelera a animação).
  */
-export const borraoCam = (cam: (f: number) => Cam, f: number) => {
+export const borraoCam = (cam: (f: number) => Cam, f: number, vel = 1) => {
   const c = cam(f);
-  const c1 = cam(f - 0.5);
-  const c2 = cam(f + 0.5);
+  const c1 = cam(f - 0.5 * vel);
+  const c2 = cam(f + 0.5 * vel);
   const s1 = paraTela(c1, c.x, c.y);
   const s2 = paraTela(c2, c.x, c.y);
   const vx = Math.abs(s2.x - s1.x) * ESCALA;
